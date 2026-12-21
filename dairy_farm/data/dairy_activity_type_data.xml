@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_activity_dairy_preg_check" model="mail.activity.type">
+        <field name="name">Pregnancy Check</field>
+        <field name="summary">Pregnancy check due</field>
+        <field name="res_model">dairy.animal</field>
+        <field name="icon">favorite</field>
+        <field name="category">default</field>
+    </record>
+    <record id="mail_activity_dairy_dry_off" model="mail.activity.type">
+        <field name="name">Dry Off</field>
+        <field name="summary">Dry off due</field>
+        <field name="res_model">dairy.animal</field>
+        <field name="icon">water_drop</field>
+        <field name="category">default</field>
+    </record>
+    <record id="mail_activity_dairy_calving" model="mail.activity.type">
+        <field name="name">Calving</field>
+        <field name="summary">Calving due</field>
+        <field name="res_model">dairy.animal</field>
+        <field name="icon">pets</field>
+        <field name="category">default</field>
+    </record>
+    <record id="mail_activity_dairy_vaccination" model="mail.activity.type">
+        <field name="name">Vaccination / Deworming</field>
+        <field name="summary">Vaccination due</field>
+        <field name="res_model">dairy.health.event</field>
+        <field name="icon">medical_services</field>
+        <field name="category">default</field>
+    </record>
+    <record id="mail_activity_dairy_health_follow_up" model="mail.activity.type">
+        <field name="name">Health Follow-up</field>
+        <field name="summary">Health follow-up</field>
+        <field name="res_model">dairy.health.event</field>
+        <field name="icon">medical_services</field>
+        <field name="category">default</field>
+    </record>
+</odoo>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_breeding_event_form" model="ir.ui.view">
+        <field name="name">dairy.breeding.event.form</field>
+        <field name="model">dairy.breeding.event</field>
+        <field name="arch" type="xml">
+            <form string="Breeding Event">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_calf" type="object" class="oe_stat_button" icon="pets"
+                                invisible="not calf_id" string="Calf"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="animal_id" options="{'no_create': true}"/>
+                            <field name="event_type" widget="radio"/>
+                            <field name="date"/>
+                            <field name="technician"/>
+                        </group>
+                        <group invisible="event_type not in ('insemination', 'heat')" string="Service">
+                            <field name="insemination_method" invisible="event_type != 'insemination'"/>
+                            <field name="semen_ref" invisible="event_type != 'insemination'"/>
+                            <field name="bull_id" invisible="event_type != 'insemination'" options="{'no_create': true}"/>
+                        </group>
+                        <group invisible="event_type != 'pregnancy_check'" string="Pregnancy Check">
+                            <field name="pregnancy_result" widget="radio" required="event_type == 'pregnancy_check'"/>
+                            <field name="service_date" invisible="pregnancy_result != 'positive'"/>
+                            <field name="expected_calving_date" invisible="pregnancy_result != 'positive'"/>
+                            <field name="expected_dry_off_date" invisible="pregnancy_result != 'positive'"/>
+                        </group>
+                        <group invisible="event_type != 'calving'" string="Calving">
+                            <field name="calving_ease"/>
+                            <field name="calf_alive"/>
+                            <field name="create_calf" invisible="not calf_alive or calf_id"/>
+                            <field name="calf_id" invisible="not calf_id"/>
+                            <field name="lactation_id" invisible="not lactation_id"/>
+                        </group>
+                    </group>
+                    <group invisible="event_type != 'calving' or not create_calf or not calf_alive or calf_id" string="New Calf">
+                        <group>
+                            <field name="calf_tag_number" required="event_type == 'calving' and create_calf and calf_alive and not calf_id"/>
+                            <field name="calf_name"/>
+                            <field name="calf_sex" widget="radio" options="{'horizontal': true}"/>
+                        </group>
+                        <group>
+                            <field name="calf_breed_id" options="{'no_create': true}"/>
+                            <field name="calf_weight"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_breeding_event_list" model="ir.ui.view">
+        <field name="name">dairy.breeding.event.list</field>
+        <field name="model">dairy.breeding.event</field>
+        <field name="arch" type="xml">
+            <list string="Breeding Events">
+                <field name="date"/>
+                <field name="animal_id"/>
+                <field name="event_type" widget="badge"
+                       decoration-success="event_type == 'calving'" decoration-info="event_type == 'insemination'"
+                       decoration-warning="event_type == 'dry_off'" decoration-danger="event_type == 'abortion'"/>
+                <field name="semen_ref" optional="show"/>
+                <field name="pregnancy_result" optional="show"/>
+                <field name="expected_calving_date" optional="hide"/>
+                <field name="calf_id" optional="show"/>
+                <field name="technician" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_breeding_event_search" model="ir.ui.view">
+        <field name="name">dairy.breeding.event.search</field>
+        <field name="model">dairy.breeding.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="animal_id"/>
+                <field name="semen_ref"/>
+                <filter string="Heat" name="heat" domain="[('event_type', '=', 'heat')]"/>
+                <filter string="Insemination" name="insemination" domain="[('event_type', '=', 'insemination')]"/>
+                <filter string="Pregnancy Check" name="pregnancy_check" domain="[('event_type', '=', 'pregnancy_check')]"/>
+                <filter string="Calving" name="calving" domain="[('event_type', '=', 'calving')]"/>
+                <filter string="Dry Off" name="dry_off" domain="[('event_type', '=', 'dry_off')]"/>
+                <separator/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Event" name="group_type" context="{'group_by': 'event_type'}"/>
+                    <filter string="Animal" name="group_animal" context="{'group_by': 'animal_id'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_dairy_breeding_event_calendar" model="ir.ui.view">
+        <field name="name">dairy.breeding.event.calendar</field>
+        <field name="model">dairy.breeding.event</field>
+        <field name="arch" type="xml">
+            <calendar string="Breeding" date_start="date" color="event_type" mode="month" quick_create="0">
+                <field name="animal_id"/>
+                <field name="event_type"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_dairy_breeding_event" model="ir.actions.act_window">
+        <field name="name">Breeding Events</field>
+        <field name="res_model">dairy.breeding.event</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record a heat, insemination or calving</p>
+            <p>Calving creates the calf and starts a new lactation. A positive pregnancy check sets the expected calving date.</p>
+        </field>
+    </record>
+
+    <record id="action_dairy_calving" model="ir.actions.act_window">
+        <field name="name">Calving</field>
+        <field name="res_model">dairy.breeding.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('event_type', '=', 'calving')]</field>
+        <field name="context">{'default_event_type': 'calving'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record a calving</p>
+            <p>The calf is added to the herd and the mother's lactation number goes up by one.</p>
+        </field>
+    </record>
+</odoo>

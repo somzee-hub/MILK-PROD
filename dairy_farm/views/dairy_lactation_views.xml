@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_lactation_list" model="ir.ui.view">
+        <field name="name">dairy.lactation.list</field>
+        <field name="model">dairy.lactation</field>
+        <field name="arch" type="xml">
+            <list string="Lactations" create="false">
+                <field name="animal_id"/>
+                <field name="number"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="days_in_milk"/>
+                <field name="milked_days" optional="hide"/>
+                <field name="total_yield"/>
+                <field name="avg_daily_yield"/>
+                <field name="peak_yield"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_lactation_form" model="ir.ui.view">
+        <field name="name">dairy.lactation.form</field>
+        <field name="model">dairy.lactation</field>
+        <field name="arch" type="xml">
+            <form string="Lactation" create="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="animal_id" readonly="1"/>
+                            <field name="number" readonly="1"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="calving_event_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="days_in_milk"/>
+                            <field name="milked_days"/>
+                            <field name="total_yield"/>
+                            <field name="avg_daily_yield"/>
+                            <field name="peak_yield"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_lactation_search" model="ir.ui.view">
+        <field name="name">dairy.lactation.search</field>
+        <field name="model">dairy.lactation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="animal_id"/>
+                <filter string="Current" name="current" domain="[('end_date', '=', False)]"/>
+                <group>
+                    <filter string="Animal" name="group_animal" context="{'group_by': 'animal_id'}"/>
+                    <filter string="Lactation No." name="group_number" context="{'group_by': 'number'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_lactation" model="ir.actions.act_window">
+        <field name="name">Lactations</field>
+        <field name="res_model">dairy.lactation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No lactations yet</p>
+            <p>A lactation starts automatically when you record a calving.</p>
+        </field>
+    </record>
+</odoo>

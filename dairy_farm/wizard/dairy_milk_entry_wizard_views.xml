@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_milk_entry_wizard_form" model="ir.ui.view">
+        <field name="name">dairy.milk.entry.wizard.form</field>
+        <field name="model">dairy.milk.entry.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Milk Entry">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="session" widget="radio" options="{'horizontal': true}"/>
+                        </group>
+                        <group>
+                            <field name="shed_id" options="{'no_create': true}"/>
+                            <field name="total_litres"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="line_ids">
+                        No lactating animals found for this shed. Add animals under Herd > Animals with status
+                        Lactating, or record a calving, then come back to Milk Entry.
+                    </div>
+                    <field name="line_ids" invisible="not line_ids">
+                        <list editable="bottom" create="false" delete="false" decoration-danger="under_withdrawal">
+                            <field name="animal_id" readonly="1" force_save="1"/>
+                            <field name="shed_id" optional="show"/>
+                            <field name="litres"/>
+                            <field name="fat" optional="show"/>
+                            <field name="snf" optional="hide"/>
+                            <field name="sellable"/>
+                            <field name="under_withdrawal" readonly="1" force_save="1"/>
+                            <field name="record_id" column_invisible="1" force_save="1"/>
+                        </list>
+                    </field>
+                    <div class="text-muted">Animals in red are under milk withdrawal. Their milk is saved as not for sale. Leave litres at zero to skip an animal.</div>
+                </sheet>
+                <footer>
+                    <button name="action_save" type="object" string="Save" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dairy_milk_entry_wizard" model="ir.actions.act_window">
+        <field name="name">Milk Entry</field>
+        <field name="res_model">dairy.milk.entry.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

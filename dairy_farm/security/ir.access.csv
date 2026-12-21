@@ -1,0 +1,59 @@
+id,name,model_id,group_id/id,operation,domain
+access_dairy_breed_worker,dairy.breed worker r,dairy.breed,dairy_farm.group_dairy_worker,r,
+access_dairy_breed_manager,dairy.breed manager cru,dairy.breed,dairy_farm.group_dairy_manager,cru,
+access_dairy_breed_owner,dairy.breed owner crud,dairy.breed,dairy_farm.group_dairy_owner,crud,
+access_dairy_shed_worker,dairy.shed worker r,dairy.shed,dairy_farm.group_dairy_worker,r,
+access_dairy_shed_manager,dairy.shed manager cru,dairy.shed,dairy_farm.group_dairy_manager,cru,
+access_dairy_shed_owner,dairy.shed owner crud,dairy.shed,dairy_farm.group_dairy_owner,crud,
+access_dairy_animal_worker,dairy.animal worker r,dairy.animal,dairy_farm.group_dairy_worker,r,
+access_dairy_animal_manager,dairy.animal manager cru,dairy.animal,dairy_farm.group_dairy_manager,cru,
+access_dairy_animal_owner,dairy.animal owner crud,dairy.animal,dairy_farm.group_dairy_owner,crud,
+access_dairy_lactation_worker,dairy.lactation worker r,dairy.lactation,dairy_farm.group_dairy_worker,r,
+access_dairy_lactation_manager,dairy.lactation manager cru,dairy.lactation,dairy_farm.group_dairy_manager,cru,
+access_dairy_lactation_owner,dairy.lactation owner crud,dairy.lactation,dairy_farm.group_dairy_owner,crud,
+access_dairy_breeding_event_worker,dairy.breeding.event worker r,dairy.breeding.event,dairy_farm.group_dairy_worker,r,
+access_dairy_breeding_event_manager,dairy.breeding.event manager crud,dairy.breeding.event,dairy_farm.group_dairy_manager,crud,
+access_dairy_breeding_event_owner,dairy.breeding.event owner crud,dairy.breeding.event,dairy_farm.group_dairy_owner,crud,
+access_dairy_vaccine_schedule_worker,dairy.vaccine.schedule worker r,dairy.vaccine.schedule,dairy_farm.group_dairy_worker,r,
+access_dairy_vaccine_schedule_manager,dairy.vaccine.schedule manager crud,dairy.vaccine.schedule,dairy_farm.group_dairy_manager,crud,
+access_dairy_vaccine_schedule_owner,dairy.vaccine.schedule owner crud,dairy.vaccine.schedule,dairy_farm.group_dairy_owner,crud,
+access_dairy_ration_worker,dairy.ration worker r,dairy.ration,dairy_farm.group_dairy_worker,r,
+access_dairy_ration_manager,dairy.ration manager crud,dairy.ration,dairy_farm.group_dairy_manager,crud,
+access_dairy_ration_owner,dairy.ration owner crud,dairy.ration,dairy_farm.group_dairy_owner,crud,
+access_dairy_ration_line_worker,dairy.ration.line worker r,dairy.ration.line,dairy_farm.group_dairy_worker,r,
+access_dairy_ration_line_manager,dairy.ration.line manager crud,dairy.ration.line,dairy_farm.group_dairy_manager,crud,
+access_dairy_ration_line_owner,dairy.ration.line owner crud,dairy.ration.line,dairy_farm.group_dairy_owner,crud,
+access_dairy_milk_record_worker,dairy.milk.record worker cr,dairy.milk.record,dairy_farm.group_dairy_worker,cr,
+access_dairy_milk_record_worker_own,dairy.milk.record worker ud,dairy.milk.record,dairy_farm.group_dairy_worker,ud,"[('create_uid', '=', user.id)]"
+access_dairy_milk_record_manager,dairy.milk.record manager crud,dairy.milk.record,dairy_farm.group_dairy_manager,crud,
+access_dairy_health_event_worker,dairy.health.event worker cr,dairy.health.event,dairy_farm.group_dairy_worker,cr,
+access_dairy_health_event_worker_own,dairy.health.event worker ud,dairy.health.event,dairy_farm.group_dairy_worker,ud,"[('create_uid', '=', user.id)]"
+access_dairy_health_event_manager,dairy.health.event manager crud,dairy.health.event,dairy_farm.group_dairy_manager,crud,
+access_dairy_feed_log_worker,dairy.feed.log worker cr,dairy.feed.log,dairy_farm.group_dairy_worker,cr,
+access_dairy_feed_log_worker_own,dairy.feed.log worker ud,dairy.feed.log,dairy_farm.group_dairy_worker,ud,"[('create_uid', '=', user.id)]"
+access_dairy_feed_log_manager,dairy.feed.log manager crud,dairy.feed.log,dairy_farm.group_dairy_manager,crud,
+access_dairy_wastage_log_worker,dairy.wastage.log worker cr,dairy.wastage.log,dairy_farm.group_dairy_worker,cr,
+access_dairy_wastage_log_worker_own,dairy.wastage.log worker ud,dairy.wastage.log,dairy_farm.group_dairy_worker,ud,"[('create_uid', '=', user.id)]"
+access_dairy_wastage_log_manager,dairy.wastage.log manager crud,dairy.wastage.log,dairy_farm.group_dairy_manager,crud,
+access_dairy_rate_chart_manager,dairy.rate.chart manager crud,dairy.rate.chart,dairy_farm.group_dairy_manager,crud,
+access_dairy_rate_chart_line_manager,dairy.rate.chart.line manager crud,dairy.rate.chart.line,dairy_farm.group_dairy_manager,crud,
+access_dairy_milk_dispatch_manager,dairy.milk.dispatch manager crud,dairy.milk.dispatch,dairy_farm.group_dairy_manager,crud,
+access_dairy_report_milk_daily_worker,dairy.report.milk.daily worker r,dairy.report.milk.daily,dairy_farm.group_dairy_worker,r,
+access_dairy_report_farm_daily_worker,dairy.report.farm.daily worker r,dairy.report.farm.daily,dairy_farm.group_dairy_worker,r,
+access_dairy_milk_entry_wizard_worker,dairy.milk.entry.wizard worker crud,dairy.milk.entry.wizard,dairy_farm.group_dairy_worker,crud,
+access_dairy_milk_entry_wizard_line_worker,dairy.milk.entry.wizard.line worker crud,dairy.milk.entry.wizard.line,dairy_farm.group_dairy_worker,crud,
+access_dairy_animal_exit_wizard_manager,dairy.animal.exit.wizard manager crud,dairy.animal.exit.wizard,dairy_farm.group_dairy_manager,crud,
+dairy_shed_company_rule,dairy.shed company crud,dairy.shed,,crud,"[('company_id', 'in', company_ids)]"
+dairy_animal_company_rule,dairy.animal company crud,dairy.animal,,crud,"[('company_id', 'in', company_ids)]"
+dairy_lactation_company_rule,dairy.lactation company crud,dairy.lactation,,crud,"[('company_id', 'in', company_ids)]"
+dairy_breeding_event_company_rule,dairy.breeding.event company crud,dairy.breeding.event,,crud,"[('company_id', 'in', company_ids)]"
+dairy_health_event_company_rule,dairy.health.event company crud,dairy.health.event,,crud,"[('company_id', 'in', company_ids)]"
+dairy_vaccine_schedule_company_rule,dairy.vaccine.schedule company crud,dairy.vaccine.schedule,,crud,"[('company_id', 'in', company_ids)]"
+dairy_milk_record_company_rule,dairy.milk.record company crud,dairy.milk.record,,crud,"[('company_id', 'in', company_ids)]"
+dairy_rate_chart_company_rule,dairy.rate.chart company crud,dairy.rate.chart,,crud,"[('company_id', 'in', company_ids)]"
+dairy_milk_dispatch_company_rule,dairy.milk.dispatch company crud,dairy.milk.dispatch,,crud,"[('company_id', 'in', company_ids)]"
+dairy_ration_company_rule,dairy.ration company crud,dairy.ration,,crud,"[('company_id', 'in', company_ids)]"
+dairy_feed_log_company_rule,dairy.feed.log company crud,dairy.feed.log,,crud,"[('company_id', 'in', company_ids)]"
+dairy_wastage_log_company_rule,dairy.wastage.log company crud,dairy.wastage.log,,crud,"[('company_id', 'in', company_ids)]"
+dairy_report_milk_daily_company_rule,dairy.report.milk.daily company crud,dairy.report.milk.daily,,crud,"[('company_id', 'in', company_ids)]"
+dairy_report_farm_daily_company_rule,dairy.report.farm.daily company crud,dairy.report.farm.daily,,crud,"[('company_id', 'in', company_ids)]"

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_milk_dispatch_form" model="ir.ui.view">
+        <field name="name">dairy.milk.dispatch.form</field>
+        <field name="model">dairy.milk.dispatch</field>
+        <field name="arch" type="xml">
+            <form string="Milk Dispatch">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm Dispatch" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_create_sale_order" type="object" string="Create Sales Order" class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_create_invoice" type="object" string="Create Invoice" invisible="state != 'confirmed'"
+                            groups="account.group_account_invoice"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('cancelled', 'billed')"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,billed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_order" type="object" class="oe_stat_button" icon="sell"
+                                invisible="not sale_order_id" string="Sales Order"/>
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" icon="receipt_long"
+                                invisible="not invoice_id" string="Invoice"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not over_dispatch or state == 'cancelled'">
+                        Dispatched <field name="dispatched_total" readonly="1" class="fw-bold"/> L for this date and session,
+                        but only <field name="sellable_available" readonly="1" class="fw-bold"/> L of sellable milk is recorded.
+                        Please check the milk entries.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="session" readonly="state != 'draft'"/>
+                            <field name="vehicle"/>
+                            <field name="over_dispatch" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="litres" readonly="state not in ('draft', 'confirmed')"/>
+                            <field name="fat" readonly="state not in ('draft', 'confirmed')"/>
+                            <field name="snf" readonly="state not in ('draft', 'confirmed')"/>
+                            <field name="rate_chart_id" readonly="state not in ('draft', 'confirmed')"/>
+                            <field name="rate" readonly="state not in ('draft', 'confirmed')"/>
+                            <field name="amount"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Customer Report" name="customer_report">
+                            <group>
+                                <group>
+                                    <field name="received_litres" readonly="state not in ('draft', 'confirmed')"/>
+                                    <field name="rejected_litres" readonly="state not in ('draft', 'confirmed')"/>
+                                    <field name="rejection_reason" invisible="not rejected_litres"/>
+                                </group>
+                                <group>
+                                    <field name="shortage_litres"/>
+                                    <field name="billable_litres"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Billing" name="billing">
+                            <group>
+                                <group>
+                                    <field name="sale_order_id"/>
+                                    <field name="invoice_id"/>
+                                </group>
+                                <group>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                            </group>
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_milk_dispatch_list" model="ir.ui.view">
+        <field name="name">dairy.milk.dispatch.list</field>
+        <field name="model">dairy.milk.dispatch</field>
+        <field name="arch" type="xml">
+            <list string="Milk Dispatches" decoration-muted="state == 'cancelled'" decoration-warning="over_dispatch and state != 'cancelled'">
+                <header>
+                    <button name="action_create_sale_order" type="object" string="Create Sales Order"/>
+                </header>
+                <field name="date"/>
+                <field name="name"/>
+                <field name="session" optional="show"/>
+                <field name="partner_id"/>
+                <field name="litres" sum="Total"/>
+                <field name="fat" optional="show"/>
+                <field name="snf" optional="show"/>
+                <field name="rate" optional="show"/>
+                <field name="shortage_litres" optional="hide" sum="Shortage"/>
+                <field name="rejected_litres" optional="hide" sum="Rejected"/>
+                <field name="billable_litres" optional="show" sum="Billable"/>
+                <field name="amount" sum="Amount"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="over_dispatch" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-info="state == 'confirmed'" decoration-success="state == 'billed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_milk_dispatch_search" model="ir.ui.view">
+        <field name="name">dairy.milk.dispatch.search</field>
+        <field name="model">dairy.milk.dispatch</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter string="To Bill" name="to_bill" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Billed" name="billed" domain="[('state', '=', 'billed')]"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <separator/>
+                <filter string="With Rejection" name="rejected" domain="[('rejected_litres', '&gt;', 0)]"/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date:day'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_dairy_milk_dispatch_pivot" model="ir.ui.view">
+        <field name="name">dairy.milk.dispatch.pivot</field>
+        <field name="model">dairy.milk.dispatch</field>
+        <field name="arch" type="xml">
+            <pivot string="Dispatch Analysis" sample="1">
+                <field name="date" interval="month" type="row"/>
+                <field name="partner_id" type="col"/>
+                <field name="litres" type="measure"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_dairy_milk_dispatch" model="ir.actions.act_window">
+        <field name="name">Milk Dispatch</field>
+        <field name="res_model">dairy.milk.dispatch</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record milk sent to a buyer</p>
+            <p>Enter litres, fat and SNF. The rate comes from the rate chart, and one click creates the sales order.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_rate_chart_form" model="ir.ui.view">
+        <field name="name">dairy.rate.chart.form</field>
+        <field name="model">dairy.rate.chart</field>
+        <field name="arch" type="xml">
+            <form string="Rate Chart">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Aggregator rate chart, Kharif"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_ids" widget="many2many_tags"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="fat_min"/>
+                            <field name="fat_max"/>
+                            <field name="snf_min"/>
+                            <field name="snf_max"/>
+                            <field name="rate"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <div class="text-muted">The first line that matches the dispatch's fat and SNF sets the rate. Leave SNF at zero to ignore it.</div>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_rate_chart_list" model="ir.ui.view">
+        <field name="name">dairy.rate.chart.list</field>
+        <field name="model">dairy.rate.chart</field>
+        <field name="arch" type="xml">
+            <list string="Rate Charts">
+                <field name="name"/>
+                <field name="partner_ids" widget="many2many_tags"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_dairy_rate_chart" model="ir.actions.act_window">
+        <field name="name">Rate Charts</field>
+        <field name="res_model">dairy.rate.chart</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a milk rate chart</p>
+            <p>Map fat and SNF to a rate per litre so dispatches get the right price automatically.</p>
+        </field>
+    </record>
+</odoo>

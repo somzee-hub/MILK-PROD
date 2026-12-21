@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_dairy_animal_card" model="ir.actions.report">
+        <field name="name">Animal History Card</field>
+        <field name="model">dairy.animal</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">dairy_farm.report_dairy_animal_card</field>
+        <field name="print_report_name">'History Card - %s' % (object.tag_number)</field>
+        <field name="binding_model_id" ref="model_dairy_animal"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_dairy_animal_card_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.env.user.lang)"/>
+            <div class="page">
+                <div class="row mb-3">
+                    <div class="col-9">
+                        <div class="text-muted small" t-field="o.company_id.name"/>
+                        <h2 class="mb-0">Animal History Card</h2>
+                        <h3>
+                            <span t-field="o.tag_number"/>
+                            <t t-if="o.name"> <span t-field="o.name"/></t>
+                        </h3>
+                    </div>
+                    <div class="col-3 text-end">
+                        <img t-if="o.image_128" t-att-src="image_data_uri(o.image_128)" style="max-height: 110px;" alt="Animal photo"/>
+                    </div>
+                </div>
+
+                <h5>Bio-data</h5>
+                <table class="table table-sm table-borderless">
+                    <tr>
+                        <td><strong>Sex</strong></td><td><span t-field="o.sex"/></td>
+                        <td><strong>Species</strong></td><td><span t-field="o.species"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Breed</strong></td><td><span t-field="o.breed_id"/></td>
+                        <td><strong>Date of Birth</strong></td><td><span t-field="o.birth_date"/> <span t-if="o.age_display">(<span t-out="o.age_display"/>)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Colour / Marks</strong></td><td><span t-field="o.colour_marks"/></td>
+                        <td><strong>Status</strong></td><td><span t-out="o.status_display"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Shed / Group</strong></td><td><span t-field="o.shed_id"/></td>
+                        <td><strong>Source</strong></td><td><span t-field="o.source"/> <t t-if="o.purchase_date">on <span t-field="o.purchase_date"/></t></td>
+                    </tr>
+                </table>
+
+                <h5>Pedigree</h5>
+                <table class="table table-sm table-borderless">
+                    <tr>
+                        <td><strong>Mother (Dam)</strong></td><td><span t-field="o.mother_id"/></td>
+                        <td><strong>Father (Sire)</strong></td><td><span t-field="o.father_id"/> <span t-field="o.sire_name"/></td>
+                    </tr>
+                    <tr t-if="o.pedigree_notes">
+                        <td colspan="4"><span t-field="o.pedigree_notes"/></td>
+                    </tr>
+                </table>
+
+                <t t-if="o.sex == 'female'">
+                    <h5>Lactations</h5>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>No.</th><th>Calving</th><th>Dry Off</th>
+                                <th class="text-end">Days in Milk</th><th class="text-end">Total (L)</th>
+                                <th class="text-end">Avg L/Day</th><th class="text-end">Peak L/Day</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="o.lactation_ids.sorted('number')" t-as="lac">
+                                <td><span t-field="lac.number"/></td>
+                                <td><span t-field="lac.start_date"/></td>
+                                <td><span t-field="lac.end_date"/></td>
+                                <td class="text-end"><span t-field="lac.days_in_milk"/></td>
+                                <td class="text-end"><span t-field="lac.total_yield"/></td>
+                                <td class="text-end"><span t-field="lac.avg_daily_yield"/></td>
+                                <td class="text-end"><span t-field="lac.peak_yield"/></td>
+                            </tr>
+                            <tr t-if="not o.lactation_ids"><td colspan="7" class="text-muted">No lactations recorded.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h5>Breeding</h5>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr><th>Date</th><th>Event</th><th>Bull / Semen</th><th>Result</th><th>Calf</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="o.breeding_event_ids.sorted('date')" t-as="ev">
+                                <td><span t-field="ev.date"/></td>
+                                <td><span t-field="ev.event_type"/></td>
+                                <td><span t-field="ev.semen_ref"/> <span t-field="ev.bull_id"/></td>
+                                <td><span t-field="ev.pregnancy_result"/></td>
+                                <td><span t-field="ev.calf_id"/></td>
+                            </tr>
+                            <tr t-if="not o.breeding_event_ids"><td colspan="5" class="text-muted">No breeding events recorded.</td></tr>
+                        </tbody>
+                    </table>
+                    <p t-if="o.is_pregnant">
+                        <strong>Expected calving:</strong> <span t-field="o.expected_calving_date"/>
+                        <t t-if="o.expected_dry_off_date"> | <strong>Expected dry off:</strong> <span t-field="o.expected_dry_off_date"/></t>
+                    </p>
+                </t>
+
+                <h5>Health</h5>
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Date</th><th>Type</th><th>Disease / Reason</th><th>Medicine</th><th>Dose</th><th>Withdrawal Ends</th><th>Vet</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.health_event_ids.filtered(lambda e: e.state == 'done').sorted('date')" t-as="hev">
+                            <td><span t-field="hev.date"/></td>
+                            <td><span t-field="hev.event_type"/></td>
+                            <td><span t-field="hev.reason"/></td>
+                            <td><span t-field="hev.product_id"/></td>
+                            <td><span t-field="hev.dose"/></td>
+                            <td><span t-field="hev.withdrawal_end_date"/></td>
+                            <td><span t-field="hev.vet_name"/></td>
+                        </tr>
+                        <tr t-if="not o.health_event_ids.filtered(lambda e: e.state == 'done')">
+                            <td colspan="7" class="text-muted">No health events recorded.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <t t-if="o.state in ('sold', 'dead', 'culled')">
+                    <h5>Exit</h5>
+                    <p>
+                        <span t-field="o.state"/> on <span t-field="o.exit_date"/>
+                        <t t-if="o.exit_reason">: <span t-field="o.exit_reason"/></t>
+                        <t t-if="o.sale_partner_id">, to <span t-field="o.sale_partner_id"/></t>
+                    </p>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_dairy_animal_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="dairy_farm.report_dairy_animal_card_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_dairy_health_event" model="ir.sequence">
+        <field name="name">Dairy Health Event</field>
+        <field name="code">dairy.health.event</field>
+        <field name="prefix">HLT/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_dairy_milk_dispatch" model="ir.sequence">
+        <field name="name">Dairy Milk Dispatch</field>
+        <field name="code">dairy.milk.dispatch</field>
+        <field name="prefix">DSP/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_dairy_feed_log" model="ir.sequence">
+        <field name="name">Dairy Feed Log</field>
+        <field name="code">dairy.feed.log</field>
+        <field name="prefix">FEED/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_dairy_wastage_log" model="ir.sequence">
+        <field name="name">Dairy Wastage</field>
+        <field name="code">dairy.wastage.log</field>
+        <field name="prefix">WST/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

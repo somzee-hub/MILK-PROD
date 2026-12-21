@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_dairy_root" name="Dairy Farm" sequence="25"
+              action="action_dairy_animal"
+              web_icon="dairy_farm,static/description/icon.png"
+              groups="dairy_farm.group_dairy_worker"/>
+
+    <!-- Daily work -->
+    <menuitem id="menu_dairy_daily" name="Daily Work" parent="menu_dairy_root" sequence="10"/>
+    <menuitem id="menu_dairy_milk_entry" name="Milk Entry" parent="menu_dairy_daily" sequence="10"
+              action="action_dairy_milk_entry_wizard"/>
+    <menuitem id="menu_dairy_milk_record" name="Milk Records" parent="menu_dairy_daily" sequence="20"
+              action="action_dairy_milk_record"/>
+    <menuitem id="menu_dairy_feed_log" name="Feed Log" parent="menu_dairy_daily" sequence="30"
+              action="action_dairy_feed_log"/>
+    <menuitem id="menu_dairy_health_daily" name="Health Entry" parent="menu_dairy_daily" sequence="40"
+              action="action_dairy_health_event"/>
+    <menuitem id="menu_dairy_wastage" name="Feed Wastage" parent="menu_dairy_daily" sequence="50"
+              action="action_dairy_wastage_log"/>
+
+    <!-- Herd -->
+    <menuitem id="menu_dairy_herd" name="Herd" parent="menu_dairy_root" sequence="20"/>
+    <menuitem id="menu_dairy_animal" name="Animals" parent="menu_dairy_herd" sequence="10"
+              action="action_dairy_animal"/>
+    <menuitem id="menu_dairy_shed" name="Sheds and Groups" parent="menu_dairy_herd" sequence="20"
+              action="action_dairy_shed"/>
+    <menuitem id="menu_dairy_lactation" name="Lactations" parent="menu_dairy_herd" sequence="30"
+              action="action_dairy_lactation"/>
+
+    <!-- Breeding -->
+    <menuitem id="menu_dairy_breeding" name="Breeding" parent="menu_dairy_root" sequence="30"
+              groups="dairy_farm.group_dairy_manager"/>
+    <menuitem id="menu_dairy_breeding_event" name="Breeding Events" parent="menu_dairy_breeding" sequence="10"
+              action="action_dairy_breeding_event"/>
+    <menuitem id="menu_dairy_calving" name="Calving" parent="menu_dairy_breeding" sequence="20"
+              action="action_dairy_calving"/>
+    <menuitem id="menu_dairy_calving_due" name="Upcoming Calvings and Dry Offs" parent="menu_dairy_breeding" sequence="30"
+              action="action_dairy_animal_calving_due"/>
+
+    <!-- Health -->
+    <menuitem id="menu_dairy_health" name="Health" parent="menu_dairy_root" sequence="40"/>
+    <menuitem id="menu_dairy_health_event" name="Health Events" parent="menu_dairy_health" sequence="10"
+              action="action_dairy_health_event"/>
+    <menuitem id="menu_dairy_vaccination_due" name="Vaccinations Due" parent="menu_dairy_health" sequence="20"
+              action="action_dairy_vaccination_due"/>
+    <menuitem id="menu_dairy_withdrawal" name="Under Milk Withdrawal" parent="menu_dairy_health" sequence="30"
+              action="action_dairy_animal_withdrawal"/>
+
+    <!-- Feed -->
+    <menuitem id="menu_dairy_feed" name="Feed" parent="menu_dairy_root" sequence="50"/>
+    <menuitem id="menu_dairy_ration" name="Rations" parent="menu_dairy_feed" sequence="10"
+              action="action_dairy_ration"/>
+    <menuitem id="menu_dairy_feed_log_all" name="Feed Log" parent="menu_dairy_feed" sequence="20"
+              action="action_dairy_feed_log"/>
+
+    <!-- Sales -->
+    <menuitem id="menu_dairy_sales" name="Milk Sales" parent="menu_dairy_root" sequence="60"
+              groups="dairy_farm.group_dairy_manager"/>
+    <menuitem id="menu_dairy_dispatch" name="Milk Dispatch" parent="menu_dairy_sales" sequence="10"
+              action="action_dairy_milk_dispatch"/>
+    <menuitem id="menu_dairy_rate_chart" name="Rate Charts" parent="menu_dairy_sales" sequence="20"
+              action="action_dairy_rate_chart"/>
+
+    <!-- Reports -->
+    <menuitem id="menu_dairy_reports" name="Reports" parent="menu_dairy_root" sequence="70"/>
+    <menuitem id="menu_dairy_report_milk_trend" name="Milk per Day" parent="menu_dairy_reports" sequence="10"
+              action="action_dairy_report_milk_trend"/>
+    <menuitem id="menu_dairy_report_avg_yield" name="Average Yield per Animal" parent="menu_dairy_reports" sequence="20"
+              action="action_dairy_report_avg_yield"/>
+    <menuitem id="menu_dairy_report_herd" name="Herd Status" parent="menu_dairy_reports" sequence="30"
+              action="action_dairy_herd_status"/>
+    <menuitem id="menu_dairy_report_milk_analysis" name="Milk Analysis" parent="menu_dairy_reports" sequence="40"
+              action="action_dairy_milk_analysis"/>
+    <menuitem id="menu_dairy_report_feed_cost" name="Feed Cost per Litre" parent="menu_dairy_reports" sequence="50"
+              action="action_dairy_report_feed_cost" groups="dairy_farm.group_dairy_manager"/>
+    <menuitem id="menu_dairy_report_shed" name="Milk and Feed by Shed" parent="menu_dairy_reports" sequence="60"
+              action="action_dairy_report_shed" groups="dairy_farm.group_dairy_manager"/>
+    <menuitem id="menu_dairy_report_calving" name="Upcoming Calvings and Dry Offs" parent="menu_dairy_reports" sequence="70"
+              action="action_dairy_animal_calving_due"/>
+    <menuitem id="menu_dairy_report_overdue_vacc" name="Overdue Vaccinations" parent="menu_dairy_reports" sequence="80"
+              action="action_dairy_vaccination_overdue"/>
+    <menuitem id="menu_dairy_report_withdrawal" name="Animals Under Withdrawal" parent="menu_dairy_reports" sequence="90"
+              action="action_dairy_animal_withdrawal"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_dairy_config" name="Configuration" parent="menu_dairy_root" sequence="90"
+              groups="dairy_farm.group_dairy_manager"/>
+    <menuitem id="menu_dairy_settings" name="Settings" parent="menu_dairy_config" sequence="0"
+              action="action_dairy_config_settings" groups="base.group_system"/>
+    <menuitem id="menu_dairy_config_shed" name="Sheds and Groups" parent="menu_dairy_config" sequence="10"
+              action="action_dairy_shed"/>
+    <menuitem id="menu_dairy_config_breed" name="Breeds" parent="menu_dairy_config" sequence="20"
+              action="action_dairy_breed"/>
+    <menuitem id="menu_dairy_config_vaccine" name="Vaccination Schedules" parent="menu_dairy_config" sequence="30"
+              action="action_dairy_vaccine_schedule"/>
+    <menuitem id="menu_dairy_config_rate_chart" name="Rate Charts" parent="menu_dairy_config" sequence="40"
+              action="action_dairy_rate_chart"/>
+    <menuitem id="menu_dairy_config_ration" name="Rations" parent="menu_dairy_config" sequence="50"
+              action="action_dairy_ration"/>
+</odoo>

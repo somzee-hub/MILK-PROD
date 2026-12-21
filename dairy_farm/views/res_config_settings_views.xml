@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_dairy" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.dairy</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="60"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Dairy Farm" string="Dairy Farm" name="dairy_farm" groups="dairy_farm.group_dairy_owner">
+                    <block title="Breeding" name="dairy_breeding_settings">
+                        <setting id="dairy_gestation" company_dependent="1" string="Gestation"
+                                 help="Days from conception to expected calving">
+                            <field name="dairy_gestation_days"/>
+                        </setting>
+                        <setting id="dairy_dry_off" company_dependent="1" string="Dry Off"
+                                 help="Days before expected calving to dry off a cow">
+                            <field name="dairy_dry_off_days"/>
+                        </setting>
+                        <setting id="dairy_preg_check" company_dependent="1" string="Pregnancy Check"
+                                 help="Days after insemination to remind for a pregnancy check">
+                            <field name="dairy_preg_check_days"/>
+                        </setting>
+                        <setting id="dairy_heifer_age" company_dependent="1" string="Calf to Heifer"
+                                 help="Age in months when a female calf becomes a heifer">
+                            <field name="dairy_heifer_age_months"/>
+                        </setting>
+                    </block>
+                    <block title="Reminders" name="dairy_reminder_settings">
+                        <setting id="dairy_lead_time" company_dependent="1" string="Reminder Lead Time"
+                                 help="Days before calving, dry off or a pregnancy check when the reminder appears">
+                            <field name="dairy_reminder_lead_days"/>
+                        </setting>
+                    </block>
+                    <block title="Sales and Stock" name="dairy_product_settings">
+                        <setting id="dairy_milk_product" company_dependent="1" string="Milk Product"
+                                 help="Used on sales orders and invoices from milk dispatches">
+                            <field name="dairy_milk_product_id"/>
+                        </setting>
+                        <setting id="dairy_cattle_product" company_dependent="1" string="Cattle Product"
+                                 help="Used when buying or selling live animals">
+                            <field name="dairy_cattle_product_id"/>
+                        </setting>
+                        <setting id="dairy_feed_products" company_dependent="1" string="Feed Products"
+                                 help="Your usual feeds and fodder">
+                            <field name="dairy_feed_product_ids" widget="many2many_tags"/>
+                        </setting>
+                        <setting id="dairy_locations" company_dependent="1" string="Feed Locations"
+                                 help="Where feed is taken from and where consumed feed goes">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="dairy_feed_location_id" class="col-lg-4 o_light_label"/>
+                                    <field name="dairy_feed_location_id"/>
+                                </div>
+                                <div class="row">
+                                    <label for="dairy_consumption_location_id" class="col-lg-4 o_light_label"/>
+                                    <field name="dairy_consumption_location_id"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Sample Data" name="dairy_sample_settings">
+                        <setting id="dairy_sample_data" string="Sample Farm"
+                                 help="Loads a sample farm (sheds, 14 animals, milk, breeding, health, feed, rate chart, buyers and dispatches) for training or a demo. Only works while the farm has no animals. It also renames the main company to the sample farm name.">
+                            <field name="dairy_can_load_sample" invisible="1"/>
+                            <button name="action_dairy_load_sample_data" type="object" string="Load Sample Farm Data"
+                                    icon="download" class="btn-link" invisible="not dairy_can_load_sample"
+                                    confirm="Load the sample farm into this database? Sample records can be archived or deleted later, but stock moves and sales orders it creates stay in the history."/>
+                            <div class="text-muted" invisible="dairy_can_load_sample">Not available: this farm already has animals.</div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_dairy_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'dairy_farm'}</field>
+    </record>
+</odoo>

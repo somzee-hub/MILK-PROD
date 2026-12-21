@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_category_dairy" model="product.category">
+        <field name="name">Dairy Farm</field>
+    </record>
+
+    <record id="product_dairy_raw_milk" model="product.product">
+        <field name="name">Raw Milk (Bulk)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_dairy"/>
+        <field name="uom_id" ref="uom.product_uom_litre"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="invoice_policy">order</field>
+        <field name="list_price">0.0</field>
+    </record>
+
+    <record id="product_dairy_cattle" model="product.product">
+        <field name="name">Cattle (Live Animal)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_dairy"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_method">purchase</field>
+    </record>
+
+    <record id="base.main_company" model="res.company">
+        <field name="dairy_milk_product_id" ref="product_dairy_raw_milk"/>
+        <field name="dairy_cattle_product_id" ref="product_dairy_cattle"/>
+    </record>
+</odoo>

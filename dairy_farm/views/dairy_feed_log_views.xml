@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_feed_log_list" model="ir.ui.view">
+        <field name="name">dairy.feed.log.list</field>
+        <field name="model">dairy.feed.log</field>
+        <field name="arch" type="xml">
+            <list string="Feed Log" editable="top" decoration-muted="state == 'cancelled'">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"/>
+                </header>
+                <field name="date" readonly="state != 'draft'"/>
+                <field name="name" optional="hide"/>
+                <field name="shed_id" readonly="state != 'draft'"/>
+                <field name="product_id" readonly="state != 'draft'" context="{'default_is_storable': True}"/>
+                <field name="quantity" readonly="state != 'draft'" sum="Total"/>
+                <field name="uom_id"/>
+                <field name="total_cost" optional="show" sum="Cost"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="location_id" optional="hide" readonly="state != 'draft'" groups="stock.group_stock_multi_locations"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                <button name="action_confirm" type="object" string="Confirm" icon="check" invisible="state != 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_feed_log_form" model="ir.ui.view">
+        <field name="name">dairy.feed.log.form</field>
+        <field name="model">dairy.feed.log</field>
+        <field name="arch" type="xml">
+            <form string="Feed Log">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'draft'"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="shed_id" readonly="state != 'draft'"/>
+                            <field name="product_id" readonly="state != 'draft'"/>
+                            <label for="quantity"/>
+                            <div class="o_row">
+                                <field name="quantity" readonly="state != 'draft'"/>
+                                <field name="uom_id"/>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="unit_cost"/>
+                            <field name="total_cost"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="ration_id" invisible="not ration_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Stock" name="stock">
+                            <group>
+                                <field name="location_id" readonly="state != 'draft'"/>
+                                <field name="location_dest_id" readonly="state != 'draft'"/>
+                                <field name="move_id"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_feed_log_search" model="ir.ui.view">
+        <field name="name">dairy.feed.log.search</field>
+        <field name="model">dairy.feed.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="shed_id"/>
+                <filter string="Today" name="today" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Feed" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Shed / Group" name="group_shed" context="{'group_by': 'shed_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_dairy_feed_log_pivot" model="ir.ui.view">
+        <field name="name">dairy.feed.log.pivot</field>
+        <field name="model">dairy.feed.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Feed Analysis" sample="1">
+                <field name="date" interval="month" type="row"/>
+                <field name="product_id" type="col"/>
+                <field name="quantity" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_dairy_feed_log" model="ir.actions.act_window">
+        <field name="name">Feed Log</field>
+        <field name="res_model">dairy.feed.log</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Log feed given today</p>
+            <p>Confirming a line takes the feed out of stock, so Inventory always shows what is left.</p>
+        </field>
+    </record>
+</odoo>

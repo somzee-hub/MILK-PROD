@@ -1,0 +1,60 @@
+{
+    'name': 'Dairy Farm Management',
+    'version': '20.0.1.0.2',
+    'summary': 'Herd, milk, breeding, health, feed and bulk milk sales for dairy farms',
+    'description': """
+Dairy Farm Management
+=====================
+Per-animal records for a dairy farm on Odoo Community: herd register,
+daily milk entry, breeding and calving, health and vaccination with milk
+withdrawal, feed and fodder through Inventory, bulk milk dispatch to
+aggregators with Sales and Invoicing, cattle trading and farm reports.
+""",
+    'category': 'Operations/Dairy Farm',
+    'author': 'YOUR COMPANY NAME',
+    'website': 'https://www.example.com',
+    'license': 'LGPL-3',
+    'depends': [
+        'base',
+        'mail',
+        'product',
+        'uom',
+        'stock',
+        'purchase',
+        'sale_management',
+        'account',
+    ],
+    'data': [
+        'security/dairy_security.xml',
+        'security/ir.access.csv',
+        'data/dairy_sequence_data.xml',
+        'data/dairy_activity_type_data.xml',
+        'data/dairy_product_data.xml',
+        'data/dairy_cron_data.xml',
+        'views/dairy_shed_views.xml',
+        'views/dairy_breed_views.xml',
+        'views/dairy_animal_views.xml',
+        'views/dairy_lactation_views.xml',
+        'views/dairy_breeding_event_views.xml',
+        'views/dairy_health_event_views.xml',
+        'views/dairy_vaccine_schedule_views.xml',
+        'views/dairy_milk_record_views.xml',
+        'views/dairy_rate_chart_views.xml',
+        'views/dairy_milk_dispatch_views.xml',
+        'views/dairy_ration_views.xml',
+        'views/dairy_feed_log_views.xml',
+        'views/dairy_wastage_log_views.xml',
+        'views/dairy_report_views.xml',
+        'views/res_config_settings_views.xml',
+        'wizard/dairy_milk_entry_wizard_views.xml',
+        'wizard/dairy_animal_exit_wizard_views.xml',
+        'report/dairy_animal_card_report.xml',
+        'views/dairy_menus.xml',
+    ],
+    'demo': [
+        'demo/dairy_demo.xml',
+    ],
+    'images': ['static/description/banner.png'],
+    'application': True,
+    'installable': True,
+}

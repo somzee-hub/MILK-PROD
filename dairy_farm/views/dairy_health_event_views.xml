@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_health_event_form" model="ir.ui.view">
+        <field name="name">dairy.health.event.form</field>
+        <field name="model">dairy.health.event</field>
+        <field name="arch" type="xml">
+            <form string="Health Event">
+                <header>
+                    <button name="action_done" type="object" string="Mark Done" class="btn-primary" invisible="state != 'planned'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'planned'"/>
+                    <button name="action_reset_planned" type="object" string="Back to Planned" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="planned,done"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not withdrawal_end_date or state != 'done'">
+                        Milk withdrawal until <field name="withdrawal_end_date" readonly="1" class="fw-bold"/>.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="animal_id" options="{'no_create': true}"/>
+                            <field name="event_type"/>
+                            <field name="date"/>
+                            <field name="reason"/>
+                            <field name="vet_name"/>
+                        </group>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="dose"/>
+                            <field name="withdrawal_days"/>
+                            <field name="follow_up_date"/>
+                            <field name="cost"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Stock" name="stock">
+                            <group>
+                                <group>
+                                    <field name="medicine_qty" readonly="move_id"/>
+                                    <field name="move_id" invisible="not move_id"/>
+                                </group>
+                                <group>
+                                    <field name="schedule_id" invisible="not schedule_id"/>
+                                    <field name="shed_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Symptoms, diagnosis, advice"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_health_event_list" model="ir.ui.view">
+        <field name="name">dairy.health.event.list</field>
+        <field name="model">dairy.health.event</field>
+        <field name="arch" type="xml">
+            <list string="Health Events" decoration-danger="is_overdue" decoration-muted="state == 'cancelled'">
+                <header>
+                    <button name="action_done" type="object" string="Mark Done"/>
+                </header>
+                <field name="date"/>
+                <field name="name" optional="hide"/>
+                <field name="animal_id"/>
+                <field name="shed_id" optional="show"/>
+                <field name="event_type"/>
+                <field name="reason"/>
+                <field name="product_id" optional="show"/>
+                <field name="withdrawal_end_date" optional="show"/>
+                <field name="cost" optional="hide" sum="Total"/>
+                <field name="state" widget="badge" decoration-info="state == 'planned'" decoration-success="state == 'done'"/>
+                <field name="is_overdue" column_invisible="1"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_health_event_search" model="ir.ui.view">
+        <field name="name">dairy.health.event.search</field>
+        <field name="model">dairy.health.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="animal_id"/>
+                <field name="reason"/>
+                <field name="product_id"/>
+                <filter string="Planned" name="planned" domain="[('state', '=', 'planned')]"/>
+                <filter string="Overdue" name="overdue"
+                        domain="[('state', '=', 'planned'), ('date', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="Vaccination" name="vaccination" domain="[('event_type', '=', 'vaccination')]"/>
+                <filter string="Deworming" name="deworming" domain="[('event_type', '=', 'deworming')]"/>
+                <filter string="Treatment" name="treatment" domain="[('event_type', '=', 'treatment')]"/>
+                <separator/>
+                <filter string="Withdrawal Running" name="withdrawal"
+                        domain="[('state', '=', 'done'), ('withdrawal_end_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Type" name="group_type" context="{'group_by': 'event_type'}"/>
+                    <filter string="Animal" name="group_animal" context="{'group_by': 'animal_id'}"/>
+                    <filter string="Schedule" name="group_schedule" context="{'group_by': 'schedule_id'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_dairy_health_event_calendar" model="ir.ui.view">
+        <field name="name">dairy.health.event.calendar</field>
+        <field name="model">dairy.health.event</field>
+        <field name="arch" type="xml">
+            <calendar string="Health" date_start="date" color="event_type" mode="month" quick_create="0">
+                <field name="animal_id"/>
+                <field name="reason"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_dairy_health_event" model="ir.actions.act_window">
+        <field name="name">Health Events</field>
+        <field name="res_model">dairy.health.event</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record a vaccination, treatment or vet visit</p>
+            <p>Enter the milk withdrawal days from the medicine label. The animal's milk is kept off sale until the period ends.</p>
+        </field>
+    </record>
+
+    <record id="action_dairy_vaccination_due" model="ir.actions.act_window">
+        <field name="name">Vaccinations Due</field>
+        <field name="res_model">dairy.health.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('event_type', 'in', ('vaccination', 'deworming'))]</field>
+        <field name="context">{'search_default_planned': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing due</p>
+            <p>Planned entries are created every day from your vaccination schedules. Tick them and press Mark Done when given.</p>
+        </field>
+    </record>
+
+    <record id="action_dairy_vaccination_overdue" model="ir.actions.act_window">
+        <field name="name">Overdue Vaccinations</field>
+        <field name="res_model">dairy.health.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_overdue': 1}</field>
+    </record>
+</odoo>

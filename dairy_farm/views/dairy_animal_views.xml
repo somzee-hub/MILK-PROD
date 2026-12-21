@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_animal_form" model="ir.ui.view">
+        <field name="name">dairy.animal.form</field>
+        <field name="model">dairy.animal</field>
+        <field name="arch" type="xml">
+            <form string="Animal">
+                <header>
+                    <button name="action_open_exit_wizard" type="object" string="Sell / Cull / Death"
+                            groups="dairy_farm.group_dairy_manager"
+                            invisible="state in ('sold', 'dead', 'culled')"/>
+                    <button name="action_create_purchase_order" type="object" string="Create Purchase Order"
+                            groups="dairy_farm.group_dairy_manager"
+                            invisible="source != 'purchased' or purchase_order_id"/>
+                    <button name="action_print_history_card" type="object" string="Print History Card"/>
+                    <field name="state" widget="statusbar" statusbar_visible="calf,heifer,lactating,dry" invisible="sex == 'male'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="calf,bull" invisible="sex != 'male'"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_milk_records" type="object" class="oe_stat_button" icon="water_drop">
+                            <field name="milk_count" widget="statinfo" string="Milk Records"/>
+                        </button>
+                        <button name="action_view_breeding_events" type="object" class="oe_stat_button" icon="favorite">
+                            <field name="breeding_count" widget="statinfo" string="Breeding"/>
+                        </button>
+                        <button name="action_view_health_events" type="object" class="oe_stat_button" icon="medical_services">
+                            <field name="health_count" widget="statinfo" string="Health"/>
+                        </button>
+                        <button name="action_view_calves" type="object" class="oe_stat_button" icon="pets"
+                                invisible="sex != 'female'">
+                            <field name="calf_count" widget="statinfo" string="Calves"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Sold" bg_color="text-bg-info" invisible="state != 'sold'"/>
+                    <widget name="web_ribbon" title="Dead" bg_color="text-bg-danger" invisible="state != 'dead'"/>
+                    <widget name="web_ribbon" title="Culled" bg_color="text-bg-warning" invisible="state != 'culled'"/>
+                    <div class="alert alert-danger mb-3" role="alert" invisible="not under_withdrawal">
+                        Milk withdrawal until <field name="withdrawal_until" readonly="1" class="fw-bold"/>.
+                        Milk from this animal must not be sold.
+                    </div>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <label for="tag_number"/>
+                        <h1><field name="tag_number" placeholder="e.g. 1024"/></h1>
+                        <field name="name" placeholder="Name (optional)"/>
+                    </div>
+                    <group>
+                        <group name="identity">
+                            <field name="sex" widget="radio" options="{'horizontal': true}"/>
+                            <field name="species" widget="radio" options="{'horizontal': true}"/>
+                            <field name="breed_id" options="{'no_create': true}"/>
+                            <field name="birth_date"/>
+                            <field name="age_display" invisible="not birth_date"/>
+                            <field name="colour_marks"/>
+                        </group>
+                        <group name="status">
+                            <field name="shed_id"/>
+                            <field name="is_pregnant" invisible="sex != 'female'"/>
+                            <field name="lactation_number" invisible="sex != 'female'"/>
+                            <field name="days_in_milk" invisible="state != 'lactating'"/>
+                            <field name="expected_calving_date" invisible="not is_pregnant"/>
+                            <field name="expected_dry_off_date" invisible="not is_pregnant or state != 'lactating'"/>
+                            <field name="under_withdrawal" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Milk and Breeding" name="breeding" invisible="sex != 'female'">
+                            <group>
+                                <group string="Breeding">
+                                    <field name="last_calving_date"/>
+                                    <field name="last_insemination_date"/>
+                                    <field name="conception_date" invisible="not is_pregnant"/>
+                                </group>
+                                <group string="This Lactation">
+                                    <field name="current_lactation_yield"/>
+                                    <field name="avg_daily_yield"/>
+                                    <field name="peak_yield"/>
+                                </group>
+                            </group>
+                            <field name="lactation_ids" readonly="1">
+                                <list>
+                                    <field name="number"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="days_in_milk"/>
+                                    <field name="total_yield" sum="Total"/>
+                                    <field name="avg_daily_yield"/>
+                                    <field name="peak_yield"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Pedigree" name="pedigree">
+                            <group>
+                                <group>
+                                    <field name="mother_id"/>
+                                    <field name="father_id"/>
+                                    <field name="sire_name"/>
+                                </group>
+                                <group>
+                                    <field name="pedigree_notes" nolabel="1" colspan="2" placeholder="Pedigree notes"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Bought and Sold" name="trading">
+                            <group>
+                                <group string="Source">
+                                    <field name="source" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="purchase_date" invisible="source != 'purchased'"/>
+                                    <field name="vendor_id" invisible="source != 'purchased'"/>
+                                    <field name="purchase_cost" invisible="source != 'purchased'"/>
+                                    <field name="purchase_order_id" invisible="source != 'purchased'"
+                                           groups="purchase.group_purchase_user"/>
+                                    <field name="vendor_bill_id" invisible="source != 'purchased'"
+                                           groups="account.group_account_invoice"/>
+                                </group>
+                                <group string="Exit" invisible="state not in ('sold', 'dead', 'culled')">
+                                    <field name="exit_date"/>
+                                    <field name="exit_reason"/>
+                                    <field name="sale_partner_id" invisible="not sale_partner_id"/>
+                                    <field name="sale_price" invisible="not sale_partner_id"/>
+                                    <field name="gain_loss" invisible="not sale_partner_id"/>
+                                    <field name="sale_order_id" invisible="not sale_order_id"
+                                           groups="sales_team.group_sale_salesman"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Other" name="other">
+                            <group>
+                                <group>
+                                    <field name="user_id"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </group>
+                            </group>
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_animal_list" model="ir.ui.view">
+        <field name="name">dairy.animal.list</field>
+        <field name="model">dairy.animal</field>
+        <field name="arch" type="xml">
+            <list string="Animals" decoration-danger="under_withdrawal" decoration-muted="state in ('sold', 'dead', 'culled')">
+                <field name="tag_number"/>
+                <field name="name"/>
+                <field name="breed_id" optional="show"/>
+                <field name="sex" optional="hide"/>
+                <field name="shed_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'lactating'" decoration-info="state in ('calf', 'heifer')"
+                       decoration-warning="state == 'dry'"/>
+                <field name="is_pregnant" optional="show"/>
+                <field name="lactation_number" optional="show"/>
+                <field name="days_in_milk" optional="show"/>
+                <field name="expected_calving_date" optional="show"/>
+                <field name="expected_dry_off_date" optional="hide"/>
+                <field name="withdrawal_until" optional="hide"/>
+                <field name="under_withdrawal" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_animal_kanban" model="ir.ui.view">
+        <field name="name">dairy.animal.kanban</field>
+        <field name="model">dairy.animal</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1" quick_create="false">
+                <field name="under_withdrawal"/>
+                <field name="is_pregnant"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="o_kanban_aside_full">
+                            <field name="image_128" widget="image" options="{'img_class': 'object-fit-cover'}" alt="Animal"/>
+                        </aside>
+                        <main class="ms-2">
+                            <div class="d-flex">
+                                <field name="tag_number" class="fw-bold fs-5"/>
+                                <span class="ms-2 text-muted"><field name="name"/></span>
+                            </div>
+                            <field name="status_display" class="text-muted small"/>
+                            <field name="shed_id" class="small"/>
+                            <div t-if="record.under_withdrawal.raw_value" class="badge text-bg-danger mt-1">Milk withdrawal</div>
+                            <div t-if="record.is_pregnant.raw_value" class="small mt-1">
+                                Calving: <field name="expected_calving_date"/>
+                            </div>
+                            <footer class="pt-1">
+                                <field name="activity_ids" widget="kanban_activity"/>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_dairy_animal_search" model="ir.ui.view">
+        <field name="name">dairy.animal.search</field>
+        <field name="model">dairy.animal</field>
+        <field name="arch" type="xml">
+            <search string="Animals">
+                <field name="tag_number"/>
+                <field name="name"/>
+                <field name="shed_id"/>
+                <field name="breed_id"/>
+                <field name="mother_id"/>
+                <filter string="In Herd" name="in_herd" domain="[('state', 'in', ('calf', 'heifer', 'lactating', 'dry', 'bull'))]"/>
+                <separator/>
+                <filter string="Lactating" name="lactating" domain="[('state', '=', 'lactating')]"/>
+                <filter string="Dry" name="dry" domain="[('state', '=', 'dry')]"/>
+                <filter string="Pregnant" name="pregnant" domain="[('is_pregnant', '=', True)]"/>
+                <filter string="Heifers" name="heifers" domain="[('state', '=', 'heifer')]"/>
+                <filter string="Calves" name="calves" domain="[('state', '=', 'calf')]"/>
+                <filter string="Bulls" name="bulls" domain="[('state', '=', 'bull')]"/>
+                <separator/>
+                <filter string="Due for Calving in 30 Days" name="calving_30"
+                        domain="[('is_pregnant', '=', True), ('expected_calving_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Due for Dry Off in 30 Days" name="dry_off_30"
+                        domain="[('is_pregnant', '=', True), ('state', '=', 'lactating'), ('expected_dry_off_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Under Milk Withdrawal" name="under_withdrawal" domain="[('under_withdrawal', '=', True)]"/>
+                <separator/>
+                <filter string="Sold, Dead or Culled" name="exited" domain="[('state', 'in', ('sold', 'dead', 'culled'))]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Shed / Group" name="group_shed" context="{'group_by': 'shed_id'}"/>
+                    <filter string="Breed" name="group_breed" context="{'group_by': 'breed_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_dairy_animal_graph" model="ir.ui.view">
+        <field name="name">dairy.animal.graph</field>
+        <field name="model">dairy.animal</field>
+        <field name="arch" type="xml">
+            <graph string="Herd" type="pie" sample="1">
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_dairy_animal_pivot" model="ir.ui.view">
+        <field name="name">dairy.animal.pivot</field>
+        <field name="model">dairy.animal</field>
+        <field name="arch" type="xml">
+            <pivot string="Herd" sample="1">
+                <field name="shed_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_dairy_animal" model="ir.actions.act_window">
+        <field name="name">Animals</field>
+        <field name="res_model">dairy.animal</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="context">{'search_default_in_herd': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first animal</p>
+            <p>Each animal gets a tag number. Milk, breeding and health entries are all linked to it.</p>
+        </field>
+    </record>
+
+    <record id="action_dairy_animal_calving_due" model="ir.actions.act_window">
+        <field name="name">Upcoming Calvings and Dry Offs</field>
+        <field name="res_model">dairy.animal</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_pregnant', '=', True), ('state', 'in', ('heifer', 'lactating', 'dry'))]</field>
+        <field name="context">{'search_default_calving_30': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No calvings due</p>
+            <p>Animals appear here after a positive pregnancy check.</p>
+        </field>
+    </record>
+
+    <record id="action_dairy_animal_withdrawal" model="ir.actions.act_window">
+        <field name="name">Animals Under Milk Withdrawal</field>
+        <field name="res_model">dairy.animal</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_under_withdrawal': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No animals under withdrawal</p>
+            <p>Animals appear here while a treatment's milk withdrawal period is running.</p>
+        </field>
+    </record>
+
+    <record id="action_dairy_herd_status" model="ir.actions.act_window">
+        <field name="name">Herd Status</field>
+        <field name="res_model">dairy.animal</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="context">{'search_default_in_herd': 1}</field>
+    </record>
+</odoo>

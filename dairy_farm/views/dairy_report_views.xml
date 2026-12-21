@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Farm level, one row per day -->
+    <record id="view_dairy_report_farm_daily_graph" model="ir.ui.view">
+        <field name="name">dairy.report.farm.daily.graph</field>
+        <field name="model">dairy.report.farm.daily</field>
+        <field name="arch" type="xml">
+            <graph string="Milk per Day" type="line" sample="1">
+                <field name="date" interval="day"/>
+                <field name="milk_litres" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_dairy_report_farm_daily_list" model="ir.ui.view">
+        <field name="name">dairy.report.farm.daily.list</field>
+        <field name="model">dairy.report.farm.daily</field>
+        <field name="arch" type="xml">
+            <list string="Daily Farm Summary" create="false" edit="false" delete="false">
+                <field name="date"/>
+                <field name="milk_litres" sum="Total"/>
+                <field name="sellable_litres" sum="Total"/>
+                <field name="dispatched_litres" sum="Total"/>
+                <field name="animals_milked"/>
+                <field name="avg_per_animal"/>
+                <field name="feed_cost" sum="Total"/>
+                <field name="feed_cost_per_litre"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_report_farm_daily_pivot" model="ir.ui.view">
+        <field name="name">dairy.report.farm.daily.pivot</field>
+        <field name="model">dairy.report.farm.daily</field>
+        <field name="arch" type="xml">
+            <pivot string="Daily Farm Summary" sample="1">
+                <field name="date" interval="month" type="row"/>
+                <field name="milk_litres" type="measure"/>
+                <field name="dispatched_litres" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_dairy_report_farm_daily_search" model="ir.ui.view">
+        <field name="name">dairy.report.farm.daily.search</field>
+        <field name="model">dairy.report.farm.daily</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="Last 30 Days" name="last_30"
+                        domain="[('date', '&gt;=', (context_today() - relativedelta(days=29)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Day" name="group_day" context="{'group_by': 'date:day'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_dairy_report_farm_daily_avg_graph" model="ir.ui.view">
+        <field name="name">dairy.report.farm.daily.avg.graph</field>
+        <field name="model">dairy.report.farm.daily</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <graph string="Average Yield per Lactating Animal" type="line" sample="1">
+                <field name="date" interval="day"/>
+                <field name="avg_per_animal" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_dairy_report_milk_trend" model="ir.actions.act_window">
+        <field name="name">Milk per Day</field>
+        <field name="res_model">dairy.report.farm.daily</field>
+        <field name="view_mode">graph,list,pivot</field>
+        <field name="context">{'search_default_last_30': 1}</field>
+    </record>
+
+    <record id="action_dairy_report_avg_yield" model="ir.actions.act_window">
+        <field name="name">Average Yield per Lactating Animal</field>
+        <field name="res_model">dairy.report.farm.daily</field>
+        <field name="view_mode">graph,list</field>
+        <field name="view_id" ref="view_dairy_report_farm_daily_avg_graph"/>
+        <field name="context">{'search_default_last_30': 1}</field>
+    </record>
+
+    <record id="action_dairy_report_feed_cost" model="ir.actions.act_window">
+        <field name="name">Feed Cost per Litre</field>
+        <field name="res_model">dairy.report.farm.daily</field>
+        <field name="view_mode">list,graph</field>
+        <field name="context">{'search_default_last_30': 1}</field>
+    </record>
+
+    <!-- Shed level -->
+    <record id="view_dairy_report_milk_daily_list" model="ir.ui.view">
+        <field name="name">dairy.report.milk.daily.list</field>
+        <field name="model">dairy.report.milk.daily</field>
+        <field name="arch" type="xml">
+            <list string="Milk and Feed by Shed" create="false" edit="false" delete="false">
+                <field name="date"/>
+                <field name="shed_id"/>
+                <field name="milk_litres" sum="Total"/>
+                <field name="sellable_litres" sum="Total"/>
+                <field name="animals_milked"/>
+                <field name="avg_per_animal"/>
+                <field name="feed_cost" sum="Total"/>
+                <field name="feed_cost_per_litre"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_report_milk_daily_pivot" model="ir.ui.view">
+        <field name="name">dairy.report.milk.daily.pivot</field>
+        <field name="model">dairy.report.milk.daily</field>
+        <field name="arch" type="xml">
+            <pivot string="Milk and Feed by Shed" sample="1">
+                <field name="date" interval="month" type="row"/>
+                <field name="shed_id" type="col"/>
+                <field name="milk_litres" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_dairy_report_milk_daily_search" model="ir.ui.view">
+        <field name="name">dairy.report.milk.daily.search</field>
+        <field name="model">dairy.report.milk.daily</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="shed_id"/>
+                <filter string="Last 30 Days" name="last_30"
+                        domain="[('date', '&gt;=', (context_today() - relativedelta(days=29)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Shed / Group" name="group_shed" context="{'group_by': 'shed_id'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_report_shed" model="ir.actions.act_window">
+        <field name="name">Milk and Feed by Shed</field>
+        <field name="res_model">dairy.report.milk.daily</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'search_default_last_30': 1}</field>
+    </record>
+</odoo>

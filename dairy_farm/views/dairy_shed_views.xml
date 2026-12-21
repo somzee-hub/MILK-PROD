@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_shed_list" model="ir.ui.view">
+        <field name="name">dairy.shed.list</field>
+        <field name="model">dairy.shed</field>
+        <field name="arch" type="xml">
+            <list string="Sheds and Groups" decoration-danger="over_capacity">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="shed_type"/>
+                <field name="capacity"/>
+                <field name="head_count"/>
+                <field name="lactating_count" optional="show"/>
+                <field name="user_id" optional="show" widget="many2one_avatar_user"/>
+                <field name="over_capacity" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_shed_form" model="ir.ui.view">
+        <field name="name">dairy.shed.form</field>
+        <field name="model">dairy.shed</field>
+        <field name="arch" type="xml">
+            <form string="Shed / Group">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_animals" type="object" class="oe_stat_button" icon="pets">
+                            <field name="head_count" widget="statinfo" string="Animals"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Milking Shed A"/></h1>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not over_capacity">
+                        More animals than the shed capacity.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="shed_type"/>
+                            <field name="capacity"/>
+                            <field name="lactating_count"/>
+                            <field name="over_capacity" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_shed_search" model="ir.ui.view">
+        <field name="name">dairy.shed.search</field>
+        <field name="model">dairy.shed</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Type" name="group_type" context="{'group_by': 'shed_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_shed" model="ir.actions.act_window">
+        <field name="name">Sheds and Groups</field>
+        <field name="res_model">dairy.shed</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first shed</p>
+            <p>Sheds or groups hold your animals, for example Milking, Dry Cows and Calves.</p>
+        </field>
+    </record>
+</odoo>

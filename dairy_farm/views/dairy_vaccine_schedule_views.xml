@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_vaccine_schedule_list" model="ir.ui.view">
+        <field name="name">dairy.vaccine.schedule.list</field>
+        <field name="model">dairy.vaccine.schedule</field>
+        <field name="arch" type="xml">
+            <list string="Vaccination Schedules">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="event_type"/>
+                <field name="product_id" optional="show"/>
+                <field name="min_age_months"/>
+                <field name="interval_months"/>
+                <field name="species" optional="hide"/>
+                <field name="sex" optional="hide"/>
+                <field name="planned_count" string="Planned"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_vaccine_schedule_form" model="ir.ui.view">
+        <field name="name">dairy.vaccine.schedule.form</field>
+        <field name="model">dairy.vaccine.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Vaccination Schedule">
+                <header>
+                    <button name="action_generate_due" type="object" string="Create Due Entries Now" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_planned" type="object" class="oe_stat_button" icon="medical_services">
+                            <field name="planned_count" widget="statinfo" string="Planned"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. FMD vaccine"/></h1>
+                    </div>
+                    <group>
+                        <group string="What">
+                            <field name="event_type"/>
+                            <field name="product_id"/>
+                            <field name="dose"/>
+                            <field name="withdrawal_days"/>
+                        </group>
+                        <group string="When and For Whom">
+                            <field name="min_age_months"/>
+                            <field name="interval_months"/>
+                            <field name="lead_days"/>
+                            <field name="species"/>
+                            <field name="sex"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Follow the schedule and doses advised by your veterinarian. The entries here only create reminders.
+                    </div>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dairy_vaccine_schedule" model="ir.actions.act_window">
+        <field name="name">Vaccination Schedules</field>
+        <field name="res_model">dairy.vaccine.schedule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Set up a vaccination or deworming schedule</p>
+            <p>Each schedule creates planned entries and reminders for every animal that falls due. Use your vet's advice for timing and doses.</p>
+        </field>
+    </record>
+</odoo>

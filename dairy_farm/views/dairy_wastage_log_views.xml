@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_wastage_log_list" model="ir.ui.view">
+        <field name="name">dairy.wastage.log.list</field>
+        <field name="model">dairy.wastage.log</field>
+        <field name="arch" type="xml">
+            <list string="Wastage" editable="top">
+                <field name="date" readonly="state != 'draft'"/>
+                <field name="product_id" readonly="state != 'draft'"/>
+                <field name="quantity" readonly="state != 'draft'" sum="Total"/>
+                <field name="uom_id"/>
+                <field name="reason" readonly="state != 'draft'"/>
+                <field name="note"/>
+                <field name="cost" optional="show" sum="Cost"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                <button name="action_confirm" type="object" string="Write Off" icon="delete" invisible="state != 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_wastage_log_search" model="ir.ui.view">
+        <field name="name">dairy.wastage.log.search</field>
+        <field name="model">dairy.wastage.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Reason" name="group_reason" context="{'group_by': 'reason'}"/>
+                    <filter string="Item" name="group_product" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_wastage_log" model="ir.actions.act_window">
+        <field name="name">Feed Wastage</field>
+        <field name="res_model">dairy.wastage.log</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record spoiled or lost feed</p>
+            <p>Write Off moves the quantity to scrap in Inventory and keeps the reason.</p>
+        </field>
+    </record>
+</odoo>

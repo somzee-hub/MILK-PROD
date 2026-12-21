@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_animal_exit_wizard_form" model="ir.ui.view">
+        <field name="name">dairy.animal.exit.wizard.form</field>
+        <field name="model">dairy.animal.exit.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sell, Cull or Record Death">
+                <group>
+                    <group>
+                        <field name="animal_ids" widget="many2many_tags"/>
+                        <field name="exit_type" widget="radio" options="{'horizontal': true}"/>
+                        <field name="date"/>
+                        <field name="reason"/>
+                    </group>
+                    <group invisible="exit_type == 'dead'">
+                        <field name="partner_id" required="exit_type == 'sold'"/>
+                        <field name="price"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="create_sale_order"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Confirm" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dairy_animal_exit_wizard" model="ir.actions.act_window">
+        <field name="name">Sell, Cull or Record Death</field>
+        <field name="res_model">dairy.animal.exit.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_dairy_animal"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('dairy_farm.group_dairy_manager'))]"/>
+    </record>
+</odoo>

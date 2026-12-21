@@ -1,0 +1,1467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Feed and medicine products -->
+    <record id="product_demo_green_fodder" model="product.product">
+        <field name="name">Green Fodder (Napier)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="categ_id" ref="dairy_farm.product_category_dairy"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="standard_price">3.0</field>
+        <field name="sale_ok" eval="False"/>
+    </record>
+    <record id="product_demo_dry_fodder" model="product.product">
+        <field name="name">Dry Fodder (Wheat Straw)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="categ_id" ref="dairy_farm.product_category_dairy"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="standard_price">6.0</field>
+        <field name="sale_ok" eval="False"/>
+    </record>
+    <record id="product_demo_concentrate" model="product.product">
+        <field name="name">Cattle Feed Concentrate</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="categ_id" ref="dairy_farm.product_category_dairy"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="standard_price">28.0</field>
+        <field name="sale_ok" eval="False"/>
+    </record>
+    <record id="product_demo_mineral" model="product.product">
+        <field name="name">Mineral Mixture</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="categ_id" ref="dairy_farm.product_category_dairy"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="standard_price">90.0</field>
+        <field name="sale_ok" eval="False"/>
+    </record>
+    <record id="product_demo_fmd_vaccine" model="product.product">
+        <field name="name">FMD Vaccine (demo)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="categ_id" ref="dairy_farm.product_category_dairy"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="standard_price">40.0</field>
+        <field name="sale_ok" eval="False"/>
+    </record>
+    <record id="product_demo_hsbq_vaccine" model="product.product">
+        <field name="name">HS and BQ Vaccine (demo)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="categ_id" ref="dairy_farm.product_category_dairy"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="standard_price">30.0</field>
+        <field name="sale_ok" eval="False"/>
+    </record>
+    <record id="product_demo_dewormer" model="product.product">
+        <field name="name">Dewormer (demo)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="categ_id" ref="dairy_farm.product_category_dairy"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="standard_price">25.0</field>
+        <field name="sale_ok" eval="False"/>
+    </record>
+    <record id="product_demo_antibiotic" model="product.product">
+        <field name="name">Intramammary Antibiotic (demo)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="categ_id" ref="dairy_farm.product_category_dairy"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="standard_price">120.0</field>
+        <field name="sale_ok" eval="False"/>
+    </record>
+    <record id="quant_product_demo_green_fodder" model="stock.quant">
+        <field name="product_id" ref="product_demo_green_fodder"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">6000</field>
+    </record>
+    <record id="quant_product_demo_dry_fodder" model="stock.quant">
+        <field name="product_id" ref="product_demo_dry_fodder"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">3000</field>
+    </record>
+    <record id="quant_product_demo_concentrate" model="stock.quant">
+        <field name="product_id" ref="product_demo_concentrate"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">1500</field>
+    </record>
+    <record id="quant_product_demo_mineral" model="stock.quant">
+        <field name="product_id" ref="product_demo_mineral"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">50</field>
+    </record>
+    <record id="quant_product_demo_fmd_vaccine" model="stock.quant">
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">100</field>
+    </record>
+    <record id="quant_product_demo_hsbq_vaccine" model="stock.quant">
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">100</field>
+    </record>
+    <record id="quant_product_demo_dewormer" model="stock.quant">
+        <field name="product_id" ref="product_demo_dewormer"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">100</field>
+    </record>
+    <record id="quant_product_demo_antibiotic" model="stock.quant">
+        <field name="product_id" ref="product_demo_antibiotic"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">100</field>
+    </record>
+    <function model="stock.quant" name="action_apply_inventory" eval="[[ref('quant_product_demo_green_fodder'), ref('quant_product_demo_dry_fodder'), ref('quant_product_demo_concentrate'), ref('quant_product_demo_mineral'), ref('quant_product_demo_fmd_vaccine'), ref('quant_product_demo_hsbq_vaccine'), ref('quant_product_demo_dewormer'), ref('quant_product_demo_antibiotic')]]"/>
+
+    <!-- Company (demo only): name, location and dairy settings -->
+    <record id="base.main_company" model="res.company">
+        <field name="name">Breedence Dairy (OPC) Pvt Ltd</field>
+        <field name="street">Fictional Farm Road, Village Demo</field>
+        <field name="city">Vidisha</field>
+        <field name="zip">464001</field>
+        <field name="state_id" ref="base.state_in_mp"/>
+        <field name="country_id" ref="base.in"/>
+        <field name="dairy_feed_product_ids" eval="[Command.set([ref('product_demo_green_fodder'), ref('product_demo_dry_fodder'), ref('product_demo_concentrate'), ref('product_demo_mineral')])]"/>
+    </record>
+
+    <!-- Demo users -->
+    <record id="user_demo_farm_worker" model="res.users">
+        <field name="name">Ramesh (Farm Worker)</field>
+        <field name="login">farmworker</field>
+        <field name="password">farmworker</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[Command.set([ref('dairy_farm.group_dairy_worker')])]"/>
+    </record>
+    <record id="user_demo_farm_manager" model="res.users">
+        <field name="name">Sunita (Farm Manager)</field>
+        <field name="login">farmmanager</field>
+        <field name="password">farmmanager</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[Command.set([ref('dairy_farm.group_dairy_manager')])]"/>
+    </record>
+
+    <!-- Partners -->
+    <record id="partner_demo_aggregator" model="res.partner">
+        <field name="name">Vidisha Milk Aggregators (Demo)</field>
+        <field name="is_company" eval="True"/>
+        <field name="city">Vidisha</field>
+        <field name="state_id" ref="base.state_in_mp"/>
+        <field name="country_id" ref="base.in"/>
+    </record>
+    <record id="partner_demo_collection" model="res.partner">
+        <field name="name">Betwa Milk Collection Centre (Demo)</field>
+        <field name="is_company" eval="True"/>
+        <field name="city">Vidisha</field>
+        <field name="state_id" ref="base.state_in_mp"/>
+        <field name="country_id" ref="base.in"/>
+    </record>
+    <record id="partner_demo_cattle_trader" model="res.partner">
+        <field name="name">Cattle Trader (Demo)</field>
+        <field name="is_company" eval="True"/>
+        <field name="city">Vidisha</field>
+        <field name="state_id" ref="base.state_in_mp"/>
+        <field name="country_id" ref="base.in"/>
+    </record>
+
+    <!-- Breeds -->
+    <record id="breed_gir" model="dairy.breed"><field name="name">Gir</field><field name="species">cow</field></record>
+    <record id="breed_sahiwal" model="dairy.breed"><field name="name">Sahiwal</field><field name="species">cow</field></record>
+    <record id="breed_hf_cross" model="dairy.breed"><field name="name">HF Cross</field><field name="species">cow</field></record>
+    <record id="breed_jersey_cross" model="dairy.breed"><field name="name">Jersey Cross</field><field name="species">cow</field></record>
+    <record id="breed_murrah" model="dairy.breed"><field name="name">Murrah</field><field name="species">buffalo</field></record>
+
+    <!-- Sheds -->
+    <record id="shed_milking_a" model="dairy.shed">
+        <field name="name">Milking Shed A</field>
+        <field name="shed_type">milking</field>
+        <field name="capacity">40</field>
+        <field name="user_id" ref="user_demo_farm_worker"/>
+    </record>
+    <record id="shed_dry_heifer" model="dairy.shed">
+        <field name="name">Dry and Heifer Shed</field>
+        <field name="shed_type">dry</field>
+        <field name="capacity">20</field>
+        <field name="user_id" ref="user_demo_farm_worker"/>
+    </record>
+
+    <!-- Animals -->
+    <record id="animal_101" model="dairy.animal">
+        <field name="tag_number">101</field>
+        <field name="name">Gauri</field>
+        <field name="breed_id" ref="breed_gir"/>
+        <field name="sex">female</field>
+        <field name="species">cow</field>
+        <field name="state">lactating</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=2300)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="lactation_number">2</field>
+    </record>
+    <record id="animal_102" model="dairy.animal">
+        <field name="tag_number">102</field>
+        <field name="name">Laxmi</field>
+        <field name="breed_id" ref="breed_sahiwal"/>
+        <field name="sex">female</field>
+        <field name="species">cow</field>
+        <field name="state">lactating</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=1900)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="lactation_number">1</field>
+    </record>
+    <record id="animal_103" model="dairy.animal">
+        <field name="tag_number">103</field>
+        <field name="name">Kamdhenu</field>
+        <field name="breed_id" ref="breed_hf_cross"/>
+        <field name="sex">female</field>
+        <field name="species">cow</field>
+        <field name="state">lactating</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=1500)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="lactation_number">1</field>
+        <field name="last_calving_date" eval="(DateTime.today() - relativedelta(days=150)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="animal_104" model="dairy.animal">
+        <field name="tag_number">104</field>
+        <field name="name">Sundari</field>
+        <field name="breed_id" ref="breed_hf_cross"/>
+        <field name="sex">female</field>
+        <field name="species">cow</field>
+        <field name="state">lactating</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=2700)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="lactation_number">4</field>
+        <field name="last_calving_date" eval="(DateTime.today() - relativedelta(days=290)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="animal_105" model="dairy.animal">
+        <field name="tag_number">105</field>
+        <field name="name">Ganga</field>
+        <field name="breed_id" ref="breed_jersey_cross"/>
+        <field name="sex">female</field>
+        <field name="species">cow</field>
+        <field name="state">lactating</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=1700)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="lactation_number">2</field>
+        <field name="last_calving_date" eval="(DateTime.today() - relativedelta(days=75)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="animal_106" model="dairy.animal">
+        <field name="tag_number">106</field>
+        <field name="name">Radha</field>
+        <field name="breed_id" ref="breed_gir"/>
+        <field name="sex">female</field>
+        <field name="species">cow</field>
+        <field name="state">dry</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=2500)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="lactation_number">3</field>
+        <field name="last_calving_date" eval="(DateTime.today() - relativedelta(days=330)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="animal_107" model="dairy.animal">
+        <field name="tag_number">107</field>
+        <field name="name">Shyama</field>
+        <field name="breed_id" ref="breed_murrah"/>
+        <field name="sex">female</field>
+        <field name="species">buffalo</field>
+        <field name="state">lactating</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=2100)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="lactation_number">2</field>
+        <field name="last_calving_date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="animal_108" model="dairy.animal">
+        <field name="tag_number">108</field>
+        <field name="name">Nandini</field>
+        <field name="breed_id" ref="breed_sahiwal"/>
+        <field name="sex">female</field>
+        <field name="species">cow</field>
+        <field name="state">heifer</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=620)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="lactation_number">0</field>
+    </record>
+    <record id="animal_109" model="dairy.animal">
+        <field name="tag_number">109</field>
+        <field name="name">Chhaya</field>
+        <field name="breed_id" ref="breed_gir"/>
+        <field name="sex">female</field>
+        <field name="species">cow</field>
+        <field name="state">heifer</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=430)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="lactation_number">0</field>
+    </record>
+    <record id="animal_112" model="dairy.animal">
+        <field name="tag_number">112</field>
+        <field name="name">Nandi</field>
+        <field name="breed_id" ref="breed_gir"/>
+        <field name="sex">male</field>
+        <field name="species">cow</field>
+        <field name="state">bull</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=1600)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="lactation_number">0</field>
+    </record>
+    <record id="animal_113" model="dairy.animal">
+        <field name="tag_number">113</field>
+        <field name="name">Kali</field>
+        <field name="breed_id" ref="breed_hf_cross"/>
+        <field name="sex">female</field>
+        <field name="species">cow</field>
+        <field name="state">culled</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=3200)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="lactation_number">5</field>
+        <field name="last_calving_date" eval="(DateTime.today() - relativedelta(days=500)).strftime('%Y-%m-%d')"/>
+        <field name="source">purchased</field>
+        <field name="purchase_date" eval="(DateTime.today() - relativedelta(days=900)).strftime('%Y-%m-%d')"/>
+        <field name="vendor_id" ref="partner_demo_cattle_trader"/>
+        <field name="purchase_cost">40000</field>
+        <field name="exit_date" eval="(DateTime.today() - relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="exit_reason">Low yield, repeat breeder</field>
+        <field name="sale_partner_id" ref="partner_demo_cattle_trader"/>
+        <field name="sale_price">25000</field>
+    </record>
+    <record id="animal_114" model="dairy.animal">
+        <field name="tag_number">114</field>
+        <field name="name">Dhauli</field>
+        <field name="breed_id" ref="breed_jersey_cross"/>
+        <field name="sex">female</field>
+        <field name="species">cow</field>
+        <field name="state">dead</field>
+        <field name="birth_date" eval="(DateTime.today() - relativedelta(days=2900)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="lactation_number">3</field>
+        <field name="last_calving_date" eval="(DateTime.today() - relativedelta(days=400)).strftime('%Y-%m-%d')"/>
+        <field name="exit_date" eval="(DateTime.today() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="exit_reason">Snake bite</field>
+    </record>
+    <!-- Current lactations for cows that calved before the demo period -->
+    <record id="lactation_animal_103" model="dairy.lactation">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="number">1</field>
+        <field name="start_date" eval="(DateTime.today() - relativedelta(days=150)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="lactation_animal_104" model="dairy.lactation">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="number">4</field>
+        <field name="start_date" eval="(DateTime.today() - relativedelta(days=290)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="lactation_animal_105" model="dairy.lactation">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="number">2</field>
+        <field name="start_date" eval="(DateTime.today() - relativedelta(days=75)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="lactation_animal_107" model="dairy.lactation">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="number">2</field>
+        <field name="start_date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="lactation_animal_106" model="dairy.lactation">
+        <field name="animal_id" ref="animal_106"/>
+        <field name="number">3</field>
+        <field name="start_date" eval="(DateTime.today() - relativedelta(days=330)).strftime('%Y-%m-%d')"/>
+        <field name="end_date" eval="(DateTime.today() - relativedelta(days=40)).strftime('%Y-%m-%d')"/>
+    </record>
+    <!-- Breeding events (calving events create calves 110 and 111) -->
+    <record id="bevt_101_ins1" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=380)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">insemination</field>
+        <field name="semen_ref">GIR-SEMEN-0451</field>
+        <field name="technician">AI Technician (Demo)</field>
+    </record>
+    <record id="bevt_101_calving" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=95)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">calving</field>
+        <field name="calf_tag_number">111</field>
+        <field name="calf_name">Bholu</field>
+        <field name="calf_sex">male</field>
+        <field name="calf_weight">24</field>
+        <field name="calving_ease">normal</field>
+    </record>
+    <record id="bevt_101_heat" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=71)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">heat</field>
+    </record>
+    <record id="bevt_101_ins2" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=70)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">insemination</field>
+        <field name="semen_ref">GIR-SEMEN-0510</field>
+        <field name="technician">AI Technician (Demo)</field>
+    </record>
+    <record id="bevt_101_pd" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=25)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">pregnancy_check</field>
+        <field name="pregnancy_result">positive</field>
+        <field name="technician">Vet (Demo)</field>
+    </record>
+    <record id="bevt_102_ins" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=325)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">insemination</field>
+        <field name="insemination_method">natural</field>
+        <field name="bull_id" ref="animal_112"/>
+    </record>
+    <record id="bevt_102_calving" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=40)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">calving</field>
+        <field name="calf_tag_number">110</field>
+        <field name="calf_name">Gudiya</field>
+        <field name="calf_sex">female</field>
+        <field name="calf_weight">22</field>
+        <field name="calving_ease">assisted</field>
+    </record>
+    <record id="bevt_103_ins" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=120)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">insemination</field>
+        <field name="semen_ref">HF-SEMEN-1120</field>
+    </record>
+    <record id="bevt_103_pd" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=70)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">pregnancy_check</field>
+        <field name="pregnancy_result">positive</field>
+    </record>
+    <record id="bevt_104_ins" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">insemination</field>
+        <field name="semen_ref">HF-SEMEN-0981</field>
+    </record>
+    <record id="bevt_104_pd" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=150)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">pregnancy_check</field>
+        <field name="pregnancy_result">positive</field>
+    </record>
+    <record id="bevt_106_ins" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_106"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=265)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">insemination</field>
+        <field name="semen_ref">GIR-SEMEN-0320</field>
+    </record>
+    <record id="bevt_106_pd" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_106"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=215)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">pregnancy_check</field>
+        <field name="pregnancy_result">positive</field>
+    </record>
+    <record id="bevt_107_ins" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">insemination</field>
+        <field name="semen_ref">MURRAH-SEMEN-0077</field>
+    </record>
+    <record id="bevt_108_heat" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_108"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=51)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">heat</field>
+    </record>
+    <record id="bevt_108_ins" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_108"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=50)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">insemination</field>
+        <field name="semen_ref">SAHIWAL-SEMEN-0213</field>
+    </record>
+    <record id="bevt_105_ins" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">insemination</field>
+        <field name="semen_ref">JERSEY-SEMEN-0045</field>
+    </record>
+    <record id="bevt_105_pd" model="dairy.breeding.event">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">pregnancy_check</field>
+        <field name="pregnancy_result">negative</field>
+    </record>
+    <!-- Vaccination and deworming schedules: EXAMPLES ONLY. Set real timings and doses with your veterinarian. -->
+    <record id="vacc_schedule_fmd" model="dairy.vaccine.schedule">
+        <field name="name">FMD vaccine (example)</field>
+        <field name="event_type">vaccination</field>
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="min_age_months">4</field>
+        <field name="interval_months">6</field>
+        <field name="note">Example schedule for demo purposes. Confirm with your veterinarian.</field>
+    </record>
+    <record id="vacc_schedule_hsbq" model="dairy.vaccine.schedule">
+        <field name="name">HS and BQ vaccine (example)</field>
+        <field name="event_type">vaccination</field>
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="min_age_months">6</field>
+        <field name="interval_months">12</field>
+        <field name="note">Example schedule for demo purposes. Confirm with your veterinarian.</field>
+    </record>
+    <record id="vacc_schedule_lsd" model="dairy.vaccine.schedule">
+        <field name="name">LSD vaccine (example)</field>
+        <field name="event_type">vaccination</field>
+        <field name="min_age_months">4</field>
+        <field name="interval_months">12</field>
+        <field name="note">Example schedule for demo purposes. Confirm with your veterinarian.</field>
+    </record>
+    <record id="vacc_schedule_brucellosis" model="dairy.vaccine.schedule">
+        <field name="name">Brucellosis vaccine, female calves (example)</field>
+        <field name="event_type">vaccination</field>
+        <field name="sex">female</field>
+        <field name="min_age_months">4</field>
+        <field name="interval_months">120</field>
+        <field name="note">Example schedule for demo purposes. Confirm with your veterinarian.</field>
+    </record>
+    <record id="vacc_schedule_deworming" model="dairy.vaccine.schedule">
+        <field name="name">Deworming (example)</field>
+        <field name="event_type">deworming</field>
+        <field name="product_id" ref="product_demo_dewormer"/>
+        <field name="min_age_months">1</field>
+        <field name="interval_months">3</field>
+        <field name="note">Example schedule for demo purposes. Confirm with your veterinarian.</field>
+    </record>
+
+    <!-- Health events -->
+    <record id="hevt_fmd_animal_101" model="dairy.health.event">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_fmd"/>
+        <field name="reason">FMD vaccine (example)</field>
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="dose">As advised by vet</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">40</field>
+    </record>
+    <record id="hevt_fmd_animal_102" model="dairy.health.event">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_fmd"/>
+        <field name="reason">FMD vaccine (example)</field>
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="dose">As advised by vet</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">40</field>
+    </record>
+    <record id="hevt_fmd_animal_103" model="dairy.health.event">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_fmd"/>
+        <field name="reason">FMD vaccine (example)</field>
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="dose">As advised by vet</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">40</field>
+    </record>
+    <record id="hevt_fmd_animal_104" model="dairy.health.event">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_fmd"/>
+        <field name="reason">FMD vaccine (example)</field>
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="dose">As advised by vet</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">40</field>
+    </record>
+    <record id="hevt_fmd_animal_105" model="dairy.health.event">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_fmd"/>
+        <field name="reason">FMD vaccine (example)</field>
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="dose">As advised by vet</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">40</field>
+    </record>
+    <record id="hevt_fmd_animal_106" model="dairy.health.event">
+        <field name="animal_id" ref="animal_106"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_fmd"/>
+        <field name="reason">FMD vaccine (example)</field>
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="dose">As advised by vet</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">40</field>
+    </record>
+    <record id="hevt_fmd_animal_107" model="dairy.health.event">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_fmd"/>
+        <field name="reason">FMD vaccine (example)</field>
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="dose">As advised by vet</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">40</field>
+    </record>
+    <record id="hevt_fmd_animal_108" model="dairy.health.event">
+        <field name="animal_id" ref="animal_108"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_fmd"/>
+        <field name="reason">FMD vaccine (example)</field>
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="dose">As advised by vet</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">40</field>
+    </record>
+    <record id="hevt_fmd_animal_109" model="dairy.health.event">
+        <field name="animal_id" ref="animal_109"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_fmd"/>
+        <field name="reason">FMD vaccine (example)</field>
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="dose">As advised by vet</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">40</field>
+    </record>
+    <record id="hevt_fmd_animal_112" model="dairy.health.event">
+        <field name="animal_id" ref="animal_112"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_fmd"/>
+        <field name="reason">FMD vaccine (example)</field>
+        <field name="product_id" ref="product_demo_fmd_vaccine"/>
+        <field name="dose">As advised by vet</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">40</field>
+    </record>
+    <record id="hevt_hsbq_animal_101" model="dairy.health.event">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_hsbq"/>
+        <field name="reason">HS and BQ vaccine (example)</field>
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">30</field>
+    </record>
+    <record id="hevt_hsbq_animal_102" model="dairy.health.event">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_hsbq"/>
+        <field name="reason">HS and BQ vaccine (example)</field>
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">30</field>
+    </record>
+    <record id="hevt_hsbq_animal_103" model="dairy.health.event">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_hsbq"/>
+        <field name="reason">HS and BQ vaccine (example)</field>
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">30</field>
+    </record>
+    <record id="hevt_hsbq_animal_104" model="dairy.health.event">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_hsbq"/>
+        <field name="reason">HS and BQ vaccine (example)</field>
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">30</field>
+    </record>
+    <record id="hevt_hsbq_animal_105" model="dairy.health.event">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_hsbq"/>
+        <field name="reason">HS and BQ vaccine (example)</field>
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">30</field>
+    </record>
+    <record id="hevt_hsbq_animal_106" model="dairy.health.event">
+        <field name="animal_id" ref="animal_106"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_hsbq"/>
+        <field name="reason">HS and BQ vaccine (example)</field>
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">30</field>
+    </record>
+    <record id="hevt_hsbq_animal_107" model="dairy.health.event">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_hsbq"/>
+        <field name="reason">HS and BQ vaccine (example)</field>
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">30</field>
+    </record>
+    <record id="hevt_hsbq_animal_108" model="dairy.health.event">
+        <field name="animal_id" ref="animal_108"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_hsbq"/>
+        <field name="reason">HS and BQ vaccine (example)</field>
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">30</field>
+    </record>
+    <record id="hevt_hsbq_animal_109" model="dairy.health.event">
+        <field name="animal_id" ref="animal_109"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_hsbq"/>
+        <field name="reason">HS and BQ vaccine (example)</field>
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">30</field>
+    </record>
+    <record id="hevt_hsbq_animal_112" model="dairy.health.event">
+        <field name="animal_id" ref="animal_112"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vaccination</field>
+        <field name="schedule_id" ref="vacc_schedule_hsbq"/>
+        <field name="reason">HS and BQ vaccine (example)</field>
+        <field name="product_id" ref="product_demo_hsbq_vaccine"/>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">30</field>
+    </record>
+    <record id="hevt_deworm_planned_animal_108" model="dairy.health.event">
+        <field name="animal_id" ref="animal_108"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">deworming</field>
+        <field name="state">planned</field>
+        <field name="schedule_id" ref="vacc_schedule_deworming"/>
+        <field name="reason">Deworming (example)</field>
+        <field name="product_id" ref="product_demo_dewormer"/>
+    </record>
+    <record id="hevt_deworm_planned_animal_109" model="dairy.health.event">
+        <field name="animal_id" ref="animal_109"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">deworming</field>
+        <field name="state">planned</field>
+        <field name="schedule_id" ref="vacc_schedule_deworming"/>
+        <field name="reason">Deworming (example)</field>
+        <field name="product_id" ref="product_demo_dewormer"/>
+    </record>
+    <record id="hevt_mastitis_105" model="dairy.health.event">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">treatment</field>
+        <field name="reason">Mastitis, rear left quarter</field>
+        <field name="product_id" ref="product_demo_antibiotic"/>
+        <field name="dose">One tube per quarter, as advised by vet</field>
+        <field name="medicine_qty">2</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">450</field>
+        <field name="withdrawal_days">5</field>
+        <field name="follow_up_date" eval="(DateTime.today() - relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="hevt_vetvisit_104" model="dairy.health.event">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=12)).strftime('%Y-%m-%d')"/>
+        <field name="event_type">vet_visit</field>
+        <field name="reason">Routine check, pregnancy confirmed healthy</field>
+        <field name="vet_name">Vet (Demo)</field>
+        <field name="cost">300</field>
+    </record>
+    <!-- Milk records, last 5 days -->
+    <record id="milk_animal_101_5_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">6.8</field>
+        <field name="fat">4.6</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_101_5_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">5.8</field>
+        <field name="fat">4.6</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_102_5_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">7.3</field>
+        <field name="fat">4.9</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_102_5_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">6.3</field>
+        <field name="fat">4.9</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_103_5_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">9.8</field>
+        <field name="fat">3.8</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_103_5_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">8.3</field>
+        <field name="fat">3.8</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_104_5_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">5.3</field>
+        <field name="fat">4.0</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_104_5_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">4.3</field>
+        <field name="fat">4.0</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_105_5_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">8.3</field>
+        <field name="fat">4.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_105_5_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">7.3</field>
+        <field name="fat">4.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_107_5_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">6.3</field>
+        <field name="fat">7.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_107_5_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">5.3</field>
+        <field name="fat">7.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_101_4_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">6.3</field>
+        <field name="fat">4.6</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_101_4_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">5.3</field>
+        <field name="fat">4.6</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_102_4_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">6.8</field>
+        <field name="fat">4.9</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_102_4_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">5.8</field>
+        <field name="fat">4.9</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_103_4_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">9.3</field>
+        <field name="fat">3.8</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_103_4_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">7.8</field>
+        <field name="fat">3.8</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_104_4_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">4.8</field>
+        <field name="fat">4.0</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_104_4_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">3.8</field>
+        <field name="fat">4.0</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_105_4_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">7.8</field>
+        <field name="fat">4.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_105_4_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">6.8</field>
+        <field name="fat">4.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_107_4_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">5.8</field>
+        <field name="fat">7.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_107_4_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">4.8</field>
+        <field name="fat">7.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_101_3_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">6.8</field>
+        <field name="fat">4.6</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_101_3_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">5.8</field>
+        <field name="fat">4.6</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_102_3_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">7.3</field>
+        <field name="fat">4.9</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_102_3_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">6.3</field>
+        <field name="fat">4.9</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_103_3_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">9.8</field>
+        <field name="fat">3.8</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_103_3_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">8.3</field>
+        <field name="fat">3.8</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_104_3_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">5.3</field>
+        <field name="fat">4.0</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_104_3_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">4.3</field>
+        <field name="fat">4.0</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_105_3_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">8.3</field>
+        <field name="fat">4.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_105_3_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">7.3</field>
+        <field name="fat">4.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_107_3_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">6.3</field>
+        <field name="fat">7.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_107_3_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">5.3</field>
+        <field name="fat">7.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_101_2_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">6.3</field>
+        <field name="fat">4.6</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_101_2_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">5.3</field>
+        <field name="fat">4.6</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_102_2_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">6.8</field>
+        <field name="fat">4.9</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_102_2_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">5.8</field>
+        <field name="fat">4.9</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_103_2_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">9.3</field>
+        <field name="fat">3.8</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_103_2_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">7.8</field>
+        <field name="fat">3.8</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_104_2_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">4.8</field>
+        <field name="fat">4.0</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_104_2_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">3.8</field>
+        <field name="fat">4.0</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_105_2_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">7.8</field>
+        <field name="fat">4.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_105_2_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">6.8</field>
+        <field name="fat">4.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_107_2_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">5.8</field>
+        <field name="fat">7.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_107_2_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">4.8</field>
+        <field name="fat">7.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_101_1_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">6.8</field>
+        <field name="fat">4.6</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_101_1_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_101"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">5.8</field>
+        <field name="fat">4.6</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_102_1_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">7.3</field>
+        <field name="fat">4.9</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_102_1_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_102"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">6.3</field>
+        <field name="fat">4.9</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_103_1_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">9.8</field>
+        <field name="fat">3.8</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_103_1_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_103"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">8.3</field>
+        <field name="fat">3.8</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_104_1_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">5.3</field>
+        <field name="fat">4.0</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_104_1_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_104"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">4.3</field>
+        <field name="fat">4.0</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_105_1_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">8.3</field>
+        <field name="fat">4.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_105_1_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_105"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">7.3</field>
+        <field name="fat">4.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_107_1_morning" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">morning</field>
+        <field name="litres">6.3</field>
+        <field name="fat">7.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <record id="milk_animal_107_1_evening" model="dairy.milk.record">
+        <field name="animal_id" ref="animal_107"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">evening</field>
+        <field name="litres">5.3</field>
+        <field name="fat">7.2</field>
+        <field name="snf">8.5</field>
+    </record>
+    <!-- Rate chart (fictional rates) -->
+    <record id="rate_chart_demo" model="dairy.rate.chart">
+        <field name="name">Aggregator Fat Rate Chart (Demo)</field>
+        <field name="partner_ids" eval="[Command.set([ref('partner_demo_aggregator'), ref('partner_demo_collection')])]"/>
+        <field name="line_ids" eval="[
+            Command.create({'sequence': 1, 'fat_min': 0.0, 'fat_max': 3.49, 'rate': 36.0}),
+            Command.create({'sequence': 2, 'fat_min': 3.5, 'fat_max': 3.99, 'rate': 40.0}),
+            Command.create({'sequence': 3, 'fat_min': 4.0, 'fat_max': 4.49, 'rate': 44.0}),
+            Command.create({'sequence': 4, 'fat_min': 4.5, 'fat_max': 4.99, 'rate': 48.0}),
+            Command.create({'sequence': 5, 'fat_min': 5.0, 'fat_max': 5.99, 'rate': 53.0}),
+            Command.create({'sequence': 6, 'fat_min': 6.0, 'fat_max': 9.0, 'rate': 60.0}),
+        ]"/>
+    </record>
+
+    <!-- Rations -->
+    <record id="ration_milking" model="dairy.ration">
+        <field name="name">Milking Ration</field>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="line_ids" eval="[
+            Command.create({'product_id': ref('product_demo_green_fodder'), 'qty_per_animal': 25.0}),
+            Command.create({'product_id': ref('product_demo_dry_fodder'), 'qty_per_animal': 6.0}),
+            Command.create({'product_id': ref('product_demo_concentrate'), 'qty_per_animal': 4.0}),
+            Command.create({'product_id': ref('product_demo_mineral'), 'qty_per_animal': 0.05}),
+        ]"/>
+    </record>
+    <record id="ration_dry_heifer" model="dairy.ration">
+        <field name="name">Dry Cow and Heifer Ration</field>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="line_ids" eval="[
+            Command.create({'product_id': ref('product_demo_green_fodder'), 'qty_per_animal': 20.0}),
+            Command.create({'product_id': ref('product_demo_dry_fodder'), 'qty_per_animal': 6.0}),
+            Command.create({'product_id': ref('product_demo_concentrate'), 'qty_per_animal': 1.5}),
+        ]"/>
+    </record>
+
+    <!-- Feed logs, last 3 days -->
+    <record id="feed_shed_milking_a_product_demo_green_fodder_3" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_green_fodder"/>
+        <field name="quantity">150</field>
+    </record>
+    <record id="feed_shed_milking_a_product_demo_dry_fodder_3" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_dry_fodder"/>
+        <field name="quantity">36</field>
+    </record>
+    <record id="feed_shed_milking_a_product_demo_concentrate_3" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_concentrate"/>
+        <field name="quantity">24</field>
+    </record>
+    <record id="feed_shed_milking_a_product_demo_mineral_3" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_mineral"/>
+        <field name="quantity">0.3</field>
+    </record>
+    <record id="feed_shed_dry_heifer_product_demo_green_fodder_3" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="product_id" ref="product_demo_green_fodder"/>
+        <field name="quantity">80</field>
+    </record>
+    <record id="feed_shed_dry_heifer_product_demo_dry_fodder_3" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="product_id" ref="product_demo_dry_fodder"/>
+        <field name="quantity">24</field>
+    </record>
+    <record id="feed_shed_dry_heifer_product_demo_concentrate_3" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="product_id" ref="product_demo_concentrate"/>
+        <field name="quantity">6</field>
+    </record>
+    <record id="feed_shed_milking_a_product_demo_green_fodder_2" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_green_fodder"/>
+        <field name="quantity">150</field>
+    </record>
+    <record id="feed_shed_milking_a_product_demo_dry_fodder_2" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_dry_fodder"/>
+        <field name="quantity">36</field>
+    </record>
+    <record id="feed_shed_milking_a_product_demo_concentrate_2" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_concentrate"/>
+        <field name="quantity">24</field>
+    </record>
+    <record id="feed_shed_milking_a_product_demo_mineral_2" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_mineral"/>
+        <field name="quantity">0.3</field>
+    </record>
+    <record id="feed_shed_dry_heifer_product_demo_green_fodder_2" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="product_id" ref="product_demo_green_fodder"/>
+        <field name="quantity">80</field>
+    </record>
+    <record id="feed_shed_dry_heifer_product_demo_dry_fodder_2" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="product_id" ref="product_demo_dry_fodder"/>
+        <field name="quantity">24</field>
+    </record>
+    <record id="feed_shed_dry_heifer_product_demo_concentrate_2" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="product_id" ref="product_demo_concentrate"/>
+        <field name="quantity">6</field>
+    </record>
+    <record id="feed_shed_milking_a_product_demo_green_fodder_1" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_green_fodder"/>
+        <field name="quantity">150</field>
+    </record>
+    <record id="feed_shed_milking_a_product_demo_dry_fodder_1" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_dry_fodder"/>
+        <field name="quantity">36</field>
+    </record>
+    <record id="feed_shed_milking_a_product_demo_concentrate_1" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_concentrate"/>
+        <field name="quantity">24</field>
+    </record>
+    <record id="feed_shed_milking_a_product_demo_mineral_1" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_milking_a"/>
+        <field name="product_id" ref="product_demo_mineral"/>
+        <field name="quantity">0.3</field>
+    </record>
+    <record id="feed_shed_dry_heifer_product_demo_green_fodder_1" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="product_id" ref="product_demo_green_fodder"/>
+        <field name="quantity">80</field>
+    </record>
+    <record id="feed_shed_dry_heifer_product_demo_dry_fodder_1" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="product_id" ref="product_demo_dry_fodder"/>
+        <field name="quantity">24</field>
+    </record>
+    <record id="feed_shed_dry_heifer_product_demo_concentrate_1" model="dairy.feed.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="shed_id" ref="shed_dry_heifer"/>
+        <field name="product_id" ref="product_demo_concentrate"/>
+        <field name="quantity">6</field>
+    </record>
+    <function model="dairy.feed.log" name="action_confirm" eval="[[ref('feed_shed_milking_a_product_demo_green_fodder_3'), ref('feed_shed_milking_a_product_demo_dry_fodder_3'), ref('feed_shed_milking_a_product_demo_concentrate_3'), ref('feed_shed_milking_a_product_demo_mineral_3'), ref('feed_shed_dry_heifer_product_demo_green_fodder_3'), ref('feed_shed_dry_heifer_product_demo_dry_fodder_3'), ref('feed_shed_dry_heifer_product_demo_concentrate_3'), ref('feed_shed_milking_a_product_demo_green_fodder_2'), ref('feed_shed_milking_a_product_demo_dry_fodder_2'), ref('feed_shed_milking_a_product_demo_concentrate_2'), ref('feed_shed_milking_a_product_demo_mineral_2'), ref('feed_shed_dry_heifer_product_demo_green_fodder_2'), ref('feed_shed_dry_heifer_product_demo_dry_fodder_2'), ref('feed_shed_dry_heifer_product_demo_concentrate_2'), ref('feed_shed_milking_a_product_demo_green_fodder_1'), ref('feed_shed_milking_a_product_demo_dry_fodder_1'), ref('feed_shed_milking_a_product_demo_concentrate_1'), ref('feed_shed_milking_a_product_demo_mineral_1'), ref('feed_shed_dry_heifer_product_demo_green_fodder_1'), ref('feed_shed_dry_heifer_product_demo_dry_fodder_1'), ref('feed_shed_dry_heifer_product_demo_concentrate_1')]]"/>
+    <record id="wastage_demo_1" model="dairy.wastage.log">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="product_id" ref="product_demo_green_fodder"/>
+        <field name="quantity">40</field>
+        <field name="reason">rain</field>
+        <field name="note">Stack got wet in overnight rain</field>
+    </record>
+    <function model="dairy.wastage.log" name="action_confirm" eval="[[ref('wastage_demo_1')]]"/>
+
+    <!-- Milk dispatches -->
+    <record id="dispatch_demo_3" model="dairy.milk.dispatch">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="session">day</field>
+        <field name="partner_id" ref="partner_demo_aggregator"/>
+        <field name="litres">72.0</field>
+        <field name="fat">4.6</field>
+        <field name="snf">8.5</field>
+        <field name="vehicle">MP-40-DEMO-01</field>
+        <field name="received_litres">71.5</field>
+        <field name="rejected_litres">0.0</field>
+    </record>
+    <record id="dispatch_demo_2" model="dairy.milk.dispatch">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="session">day</field>
+        <field name="partner_id" ref="partner_demo_aggregator"/>
+        <field name="litres">70.0</field>
+        <field name="fat">4.5</field>
+        <field name="snf">8.5</field>
+        <field name="vehicle">MP-40-DEMO-01</field>
+        <field name="received_litres">70.0</field>
+        <field name="rejected_litres">2.0</field>
+    </record>
+    <record id="dispatch_demo_1" model="dairy.milk.dispatch">
+        <field name="date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="session">day</field>
+        <field name="partner_id" ref="partner_demo_collection"/>
+        <field name="litres">60.0</field>
+        <field name="fat">4.4</field>
+        <field name="snf">8.5</field>
+        <field name="vehicle">MP-40-DEMO-01</field>
+        <field name="received_litres">0.0</field>
+        <field name="rejected_litres">0.0</field>
+    </record>
+    <function model="dairy.milk.dispatch" name="action_confirm" eval="[[ref('dispatch_demo_3'), ref('dispatch_demo_2'), ref('dispatch_demo_1')]]"/>
+    <function model="dairy.milk.dispatch" name="action_create_sale_order" eval="[[ref('dispatch_demo_3')]]"/>
+</odoo>
